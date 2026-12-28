@@ -1,0 +1,9 @@
+feature_a,feature_b,pearson_r
+map_mmhg,sbp_mmhg,0.9218
+map_mmhg,dbp_mmhg,0.9568
+eeg_alpha_rel_power,eeg_alpha_delta_ratio,0.8192
+eeg_delta_rel_power,eeg_alpha_rel_power,-0.8178
+eeg_delta_rel_power,eeg_spectral_entropy,-0.8111
+ecg_rmssd_ms,ecg_sdnn_ms,0.7675
+ecg_mean_rr_ms,heart_rate_bpm,-0.9668
+ecg_mean_rr_ms,60000/heart_rate_bpm,1.0

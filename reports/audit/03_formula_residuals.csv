@@ -1,0 +1,13 @@
+split,quantity,max_abs_error,tolerance
+train,EEG sum - 1,2.220446049250313e-16,1e-06
+train,alpha/delta ratio,5.000000000165983e-05,6e-05
+train,MAP formula,0.0033333333333445125,0.0051
+train,mean RR formula,0.05000000000001137,0.051
+validation,EEG sum - 1,2.220446049250313e-16,1e-06
+validation,alpha/delta ratio,5.000000000077165e-05,6e-05
+validation,MAP formula,0.0033333333333445125,0.0051
+validation,mean RR formula,0.05000000000001137,0.051
+test,EEG sum - 1,2.220446049250313e-16,1e-06
+test,alpha/delta ratio,5.000000000032756e-05,6e-05
+test,MAP formula,0.0033333333333445125,0.0051
+test,mean RR formula,0.05000000000001137,0.051

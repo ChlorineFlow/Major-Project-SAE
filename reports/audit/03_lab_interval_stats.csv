@@ -1,0 +1,4 @@
+lab,results,repeat_intervals,interval_h_p5,p25,median,p75,p95,min,largest_share_of_patients_with_same_first_repeat_minute
+lactate,37660,30060,1.25,2.25,3.67,6.83,13.92,1.0,0.0303
+glucose,42587,34987,1.42,3.0,4.58,6.25,9.08,1.0,0.047
+creatinine,14681,7081,5.58,9.42,13.25,18.08,25.33,2.17,0.0074

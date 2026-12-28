@@ -1,0 +1,4 @@
+split,rows,ventilated_rows_pct,vasopressor_rows_pct,patients_ever_ventilated_pct,patients_ever_vasopressor_pct,sedation0_pct,sedation1_pct,sedation2_pct,sedation3_pct
+train,1755768,36.8,17.4,46.7,39.5,45.1,30.3,20.4,4.2
+validation,240304,35.0,18.7,44.8,41.3,45.3,30.8,19.5,4.4
+test,304349,37.7,16.0,48.3,38.9,42.5,32.0,21.9,3.6

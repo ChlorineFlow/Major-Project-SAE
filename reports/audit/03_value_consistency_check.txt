@@ -1,0 +1,134 @@
+# script: 03_value_consistency_check.py
+# run at: 2026-12-28T16:09:34
+# exit code: 0
+# git commit: 342b085 (DIRTY (uncommitted changes))
+# python 3.13.2, numpy 2.5.5, pandas 3.1.2, Windows-11-10.0.26300-SP0
+
+
+--- train ---
+[PASS] train: sex_male contains only 0 and 1
+[PASS] train: mechanical_ventilation contains only 0 and 1
+[PASS] train: vasopressor_exposure contains only 0 and 1
+[PASS] train: target_sae_6h contains only 0 and 1
+[PASS] train: target_sae_12h contains only 0 and 1
+[PASS] train: target_sae_24h contains only 0 and 1
+[PASS] train: sedation level only 0, 1, 2 or 3
+[PASS] train: comorbidity count is a whole number from 0 to 8  (max 8)
+[PASS] train: age is a whole number from 18 to 95  (19-95)
+[PASS] train: targets are nested: 6 h <= 12 h <= 24 h
+[PASS] train: age, sex and comorbidity count are constant within every patient  (5,769 patients)
+[PASS] train: all 20 features with a documented range stay inside it (ranges describe the export, they are not clinical limits)
+[PASS] train: the four EEG band fractions sum to 1 (tolerance 1e-6)  (max deviation 2.22e-16)
+[PASS] train: all four band fractions are strictly positive (alpha/delta is defined)  (smallest 0.0007)
+[PASS] train: alpha/delta ratio equals alpha / delta (4-decimal rounding)  (max error 5.00e-05)
+[PASS] train: MAP equals (SBP + 2 DBP) / 3 (tolerance 0.0051)  (max error 0.0033 mmHg)
+[PASS] train: mean RR equals 60000 / heart rate (tolerance 0.051 ms)  (max error 0.0500 ms)
+[PASS] train: SBP is above DBP in every row  (smallest pulse pressure 14.0 mmHg)
+[PASS] train: DBP <= MAP <= SBP in every row
+[PASS] train: lactate_mmol_l equals the last result available at that minute (no future values)  (0 rows differ)
+[PASS] train: every patient has lactate results in laboratory_metadata.csv
+[PASS] train: glucose_mg_dl equals the last result available at that minute (no future values)  (0 rows differ)
+[PASS] train: every patient has glucose results in laboratory_metadata.csv
+[PASS] train: creatinine_mg_dl equals the last result available at that minute (no future values)  (0 rows differ)
+[PASS] train: every patient has creatinine results in laboratory_metadata.csv
+
+--- validation ---
+[PASS] validation: sex_male contains only 0 and 1
+[PASS] validation: mechanical_ventilation contains only 0 and 1
+[PASS] validation: vasopressor_exposure contains only 0 and 1
+[PASS] validation: target_sae_6h contains only 0 and 1
+[PASS] validation: target_sae_12h contains only 0 and 1
+[PASS] validation: target_sae_24h contains only 0 and 1
+[PASS] validation: sedation level only 0, 1, 2 or 3
+[PASS] validation: comorbidity count is a whole number from 0 to 8  (max 8)
+[PASS] validation: age is a whole number from 18 to 95  (21-95)
+[PASS] validation: targets are nested: 6 h <= 12 h <= 24 h
+[PASS] validation: age, sex and comorbidity count are constant within every patient  (797 patients)
+[PASS] validation: all 20 features with a documented range stay inside it (ranges describe the export, they are not clinical limits)
+[PASS] validation: the four EEG band fractions sum to 1 (tolerance 1e-6)  (max deviation 2.22e-16)
+[PASS] validation: all four band fractions are strictly positive (alpha/delta is defined)  (smallest 0.0016)
+[PASS] validation: alpha/delta ratio equals alpha / delta (4-decimal rounding)  (max error 5.00e-05)
+[PASS] validation: MAP equals (SBP + 2 DBP) / 3 (tolerance 0.0051)  (max error 0.0033 mmHg)
+[PASS] validation: mean RR equals 60000 / heart rate (tolerance 0.051 ms)  (max error 0.0500 ms)
+[PASS] validation: SBP is above DBP in every row  (smallest pulse pressure 14.0 mmHg)
+[PASS] validation: DBP <= MAP <= SBP in every row
+[PASS] validation: lactate_mmol_l equals the last result available at that minute (no future values)  (0 rows differ)
+[PASS] validation: every patient has lactate results in laboratory_metadata.csv
+[PASS] validation: glucose_mg_dl equals the last result available at that minute (no future values)  (0 rows differ)
+[PASS] validation: every patient has glucose results in laboratory_metadata.csv
+[PASS] validation: creatinine_mg_dl equals the last result available at that minute (no future values)  (0 rows differ)
+[PASS] validation: every patient has creatinine results in laboratory_metadata.csv
+
+--- test ---
+[PASS] test: sex_male contains only 0 and 1
+[PASS] test: mechanical_ventilation contains only 0 and 1
+[PASS] test: vasopressor_exposure contains only 0 and 1
+[PASS] test: target_sae_6h contains only 0 and 1
+[PASS] test: target_sae_12h contains only 0 and 1
+[PASS] test: target_sae_24h contains only 0 and 1
+[PASS] test: sedation level only 0, 1, 2 or 3
+[PASS] test: comorbidity count is a whole number from 0 to 8  (max 8)
+[PASS] test: age is a whole number from 18 to 95  (23-93)
+[PASS] test: targets are nested: 6 h <= 12 h <= 24 h
+[PASS] test: age, sex and comorbidity count are constant within every patient  (996 patients)
+[PASS] test: all 20 features with a documented range stay inside it (ranges describe the export, they are not clinical limits)
+[PASS] test: the four EEG band fractions sum to 1 (tolerance 1e-6)  (max deviation 2.22e-16)
+[PASS] test: all four band fractions are strictly positive (alpha/delta is defined)  (smallest 0.0013)
+[PASS] test: alpha/delta ratio equals alpha / delta (4-decimal rounding)  (max error 5.00e-05)
+[PASS] test: MAP equals (SBP + 2 DBP) / 3 (tolerance 0.0051)  (max error 0.0033 mmHg)
+[PASS] test: mean RR equals 60000 / heart rate (tolerance 0.051 ms)  (max error 0.0500 ms)
+[PASS] test: SBP is above DBP in every row  (smallest pulse pressure 14.0 mmHg)
+[PASS] test: DBP <= MAP <= SBP in every row
+[PASS] test: lactate_mmol_l equals the last result available at that minute (no future values)  (0 rows differ)
+[PASS] test: every patient has lactate results in laboratory_metadata.csv
+[PASS] test: glucose_mg_dl equals the last result available at that minute (no future values)  (0 rows differ)
+[PASS] test: every patient has glucose results in laboratory_metadata.csv
+[PASS] test: creatinine_mg_dl equals the last result available at that minute (no future values)  (0 rows differ)
+[PASS] test: every patient has creatinine results in laboratory_metadata.csv
+
+--- laboratory schedule (all splits) ---
+[PASS] all: every result becomes available at or after its sample minute
+[PASS] all: initial results (sample 0) of every patient are available at minute 0
+[PASS] all: lactate: no single first-repeat minute is shared by more than 10% of patients (V2 used one fixed schedule for everyone)  (largest share 0.030)
+[PASS] all: glucose: no single first-repeat minute is shared by more than 10% of patients (V2 used one fixed schedule for everyone)  (largest share 0.047)
+[PASS] all: creatinine: no single first-repeat minute is shared by more than 10% of patients (V2 used one fixed schedule for everyone)  (largest share 0.007)
+       lab  results  repeat_intervals  interval_h_p5  p25  median   p75   p95  min  largest_share_of_patients_with_same_first_repeat_minute
+   lactate    37660             30060           1.25 2.25    3.67  6.83 13.92 1.00                                                   0.0303
+   glucose    42587             34987           1.42 3.00    4.58  6.25  9.08 1.00                                                   0.0470
+creatinine    14681              7081           5.58 9.42   13.25 18.08 25.33 2.17                                                   0.0074
+
+Formula residuals (max absolute error vs tolerance)
+     split          quantity  max_abs_error  tolerance
+     train       EEG sum - 1   2.220446e-16   0.000001
+     train alpha/delta ratio   5.000000e-05   0.000060
+     train       MAP formula   3.333333e-03   0.005100
+     train   mean RR formula   5.000000e-02   0.051000
+validation       EEG sum - 1   2.220446e-16   0.000001
+validation alpha/delta ratio   5.000000e-05   0.000060
+validation       MAP formula   3.333333e-03   0.005100
+validation   mean RR formula   5.000000e-02   0.051000
+      test       EEG sum - 1   2.220446e-16   0.000001
+      test alpha/delta ratio   5.000000e-05   0.000060
+      test       MAP formula   3.333333e-03   0.005100
+      test   mean RR formula   5.000000e-02   0.051000
+
+Redundant feature pairs (train, Pearson r) - interpret ablations and importances with this in mind
+          feature_a             feature_b  pearson_r
+           map_mmhg              sbp_mmhg     0.9218
+           map_mmhg              dbp_mmhg     0.9568
+eeg_alpha_rel_power eeg_alpha_delta_ratio     0.8192
+eeg_delta_rel_power   eeg_alpha_rel_power    -0.8178
+eeg_delta_rel_power  eeg_spectral_entropy    -0.8111
+       ecg_rmssd_ms           ecg_sdnn_ms     0.7675
+     ecg_mean_rr_ms        heart_rate_bpm    -0.9668
+     ecg_mean_rr_ms  60000/heart_rate_bpm     1.0000
+
+Treatment summary (descriptive)
+     split    rows  ventilated_rows_pct  vasopressor_rows_pct  patients_ever_ventilated_pct  patients_ever_vasopressor_pct  sedation0_pct  sedation1_pct  sedation2_pct  sedation3_pct
+     train 1755768                 36.8                  17.4                          46.7                           39.5           45.1           30.3           20.4            4.2
+validation  240304                 35.0                  18.7                          44.8                           41.3           45.3           30.8           19.5            4.4
+      test  304349                 37.7                  16.0                          48.3                           38.9           42.5           32.0           21.9            3.6
+
+Saved tables and figures to reports\audit
+
+SUMMARY: 80 of 80 checks passed (9 s)

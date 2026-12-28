@@ -1,0 +1,81 @@
+split,check,passed,detail
+train,sex_male contains only 0 and 1,True,
+train,mechanical_ventilation contains only 0 and 1,True,
+train,vasopressor_exposure contains only 0 and 1,True,
+train,target_sae_6h contains only 0 and 1,True,
+train,target_sae_12h contains only 0 and 1,True,
+train,target_sae_24h contains only 0 and 1,True,
+train,"sedation level only 0, 1, 2 or 3",True,
+train,comorbidity count is a whole number from 0 to 8,True,max 8
+train,age is a whole number from 18 to 95,True,19-95
+train,targets are nested: 6 h <= 12 h <= 24 h,True,
+train,"age, sex and comorbidity count are constant within every patient",True,"5,769 patients"
+train,"all 20 features with a documented range stay inside it (ranges describe the export, they are not clinical limits)",True,
+train,the four EEG band fractions sum to 1 (tolerance 1e-6),True,max deviation 2.22e-16
+train,all four band fractions are strictly positive (alpha/delta is defined),True,smallest 0.0007
+train,alpha/delta ratio equals alpha / delta (4-decimal rounding),True,max error 5.00e-05
+train,MAP equals (SBP + 2 DBP) / 3 (tolerance 0.0051),True,max error 0.0033 mmHg
+train,mean RR equals 60000 / heart rate (tolerance 0.051 ms),True,max error 0.0500 ms
+train,SBP is above DBP in every row,True,smallest pulse pressure 14.0 mmHg
+train,DBP <= MAP <= SBP in every row,True,
+train,lactate_mmol_l equals the last result available at that minute (no future values),True,0 rows differ
+train,every patient has lactate results in laboratory_metadata.csv,True,
+train,glucose_mg_dl equals the last result available at that minute (no future values),True,0 rows differ
+train,every patient has glucose results in laboratory_metadata.csv,True,
+train,creatinine_mg_dl equals the last result available at that minute (no future values),True,0 rows differ
+train,every patient has creatinine results in laboratory_metadata.csv,True,
+validation,sex_male contains only 0 and 1,True,
+validation,mechanical_ventilation contains only 0 and 1,True,
+validation,vasopressor_exposure contains only 0 and 1,True,
+validation,target_sae_6h contains only 0 and 1,True,
+validation,target_sae_12h contains only 0 and 1,True,
+validation,target_sae_24h contains only 0 and 1,True,
+validation,"sedation level only 0, 1, 2 or 3",True,
+validation,comorbidity count is a whole number from 0 to 8,True,max 8
+validation,age is a whole number from 18 to 95,True,21-95
+validation,targets are nested: 6 h <= 12 h <= 24 h,True,
+validation,"age, sex and comorbidity count are constant within every patient",True,797 patients
+validation,"all 20 features with a documented range stay inside it (ranges describe the export, they are not clinical limits)",True,
+validation,the four EEG band fractions sum to 1 (tolerance 1e-6),True,max deviation 2.22e-16
+validation,all four band fractions are strictly positive (alpha/delta is defined),True,smallest 0.0016
+validation,alpha/delta ratio equals alpha / delta (4-decimal rounding),True,max error 5.00e-05
+validation,MAP equals (SBP + 2 DBP) / 3 (tolerance 0.0051),True,max error 0.0033 mmHg
+validation,mean RR equals 60000 / heart rate (tolerance 0.051 ms),True,max error 0.0500 ms
+validation,SBP is above DBP in every row,True,smallest pulse pressure 14.0 mmHg
+validation,DBP <= MAP <= SBP in every row,True,
+validation,lactate_mmol_l equals the last result available at that minute (no future values),True,0 rows differ
+validation,every patient has lactate results in laboratory_metadata.csv,True,
+validation,glucose_mg_dl equals the last result available at that minute (no future values),True,0 rows differ
+validation,every patient has glucose results in laboratory_metadata.csv,True,
+validation,creatinine_mg_dl equals the last result available at that minute (no future values),True,0 rows differ
+validation,every patient has creatinine results in laboratory_metadata.csv,True,
+test,sex_male contains only 0 and 1,True,
+test,mechanical_ventilation contains only 0 and 1,True,
+test,vasopressor_exposure contains only 0 and 1,True,
+test,target_sae_6h contains only 0 and 1,True,
+test,target_sae_12h contains only 0 and 1,True,
+test,target_sae_24h contains only 0 and 1,True,
+test,"sedation level only 0, 1, 2 or 3",True,
+test,comorbidity count is a whole number from 0 to 8,True,max 8
+test,age is a whole number from 18 to 95,True,23-93
+test,targets are nested: 6 h <= 12 h <= 24 h,True,
+test,"age, sex and comorbidity count are constant within every patient",True,996 patients
+test,"all 20 features with a documented range stay inside it (ranges describe the export, they are not clinical limits)",True,
+test,the four EEG band fractions sum to 1 (tolerance 1e-6),True,max deviation 2.22e-16
+test,all four band fractions are strictly positive (alpha/delta is defined),True,smallest 0.0013
+test,alpha/delta ratio equals alpha / delta (4-decimal rounding),True,max error 5.00e-05
+test,MAP equals (SBP + 2 DBP) / 3 (tolerance 0.0051),True,max error 0.0033 mmHg
+test,mean RR equals 60000 / heart rate (tolerance 0.051 ms),True,max error 0.0500 ms
+test,SBP is above DBP in every row,True,smallest pulse pressure 14.0 mmHg
+test,DBP <= MAP <= SBP in every row,True,
+test,lactate_mmol_l equals the last result available at that minute (no future values),True,0 rows differ
+test,every patient has lactate results in laboratory_metadata.csv,True,
+test,glucose_mg_dl equals the last result available at that minute (no future values),True,0 rows differ
+test,every patient has glucose results in laboratory_metadata.csv,True,
+test,creatinine_mg_dl equals the last result available at that minute (no future values),True,0 rows differ
+test,every patient has creatinine results in laboratory_metadata.csv,True,
+all,every result becomes available at or after its sample minute,True,
+all,initial results (sample 0) of every patient are available at minute 0,True,
+all,lactate: no single first-repeat minute is shared by more than 10% of patients (V2 used one fixed schedule for everyone),True,largest share 0.030
+all,glucose: no single first-repeat minute is shared by more than 10% of patients (V2 used one fixed schedule for everyone),True,largest share 0.047
+all,creatinine: no single first-repeat minute is shared by more than 10% of patients (V2 used one fixed schedule for everyone),True,largest share 0.007

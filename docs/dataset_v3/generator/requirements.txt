@@ -1,0 +1,6 @@
+# tested with Python 3.12
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.4      # diagnostics_v3.py, sensitivity_v3.py
+xgboost>=2.0           # diagnostics_v3.py only
+matplotlib>=3.8        # verify_export.py --plots only

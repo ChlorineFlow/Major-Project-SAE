@@ -1,0 +1,5 @@
+split,patients_generated,patients_with_exported_rows,patients_eligible_for_training,exported_rows,eligible_windows,sae_event_patients,event_rate_patients,early_onset_before_first_window,onset_within_12h,censored_before_60h,pos_windows_6h,pos_windows_12h,pos_windows_24h,neg_windows_12h,prevalence_6h,prevalence_12h,prevalence_24h,patients_with_positive_window_12h,patients_without_any_positive_window_12h
+train,5800,5769,5384,1755768,1358826,2169,0.374,357,719,160,74318,137284,235953,1221542,0.0547,0.101,0.1736,1471,3913
+validation,800,797,750,240304,185184,322,0.4025,46,114,19,10550,18902,33413,166282,0.057,0.1021,0.1804,216,534
+test,1000,996,932,304349,235889,383,0.383,65,133,24,13075,23710,40871,212179,0.0554,0.1005,0.1733,253,679
+all_modelling,7600.0,7562.0,7066.0,2300421.0,1779899.0,2874.0,0.3782,468.0,966.0,203.0,97943.0,179896.0,310237.0,1600003.0,0.055,0.1011,0.1743,1940.0,5126.0

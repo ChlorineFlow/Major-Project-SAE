@@ -1,0 +1,166 @@
+SAE V3 VERIFICATION REPORT (all data are SIMULATED)
+generated 2026-12-27 13:55:05 UTC
+numpy 2.5.4, pandas 3.0.6
+====================================================================================================
+
+STRUCTURAL VERIFICATION
+[PASS] required files present -- 15 files
+[PASS] columns: exact names and order in train/validation/test (32 canonical columns) -- 32 columns
+[PASS] all.csv header exact and all.csv == train + validation + test, byte for byte
+[PASS] row counts: all = train + validation + test -- 2,300,421 data rows
+   rows train/val/test: 1,755,768 / 240,304 / 304,349; columns: 32
+[PASS] data types: patient_id categorical/string, all other columns numeric
+[PASS] no NaN / infinite / empty predictor cells -- non-finite cells: 0
+[PASS] no duplicate full rows -- 0
+[PASS] no duplicate (patient, timestamp) -- 0
+[PASS] patient-level split separation (no patient in two splits)
+[PASS] ID range: all modelling IDs >= 2407 (no collision with V2 PT1-PT2406) -- min PT2407 max PT10006
+[PASS] each split contains only its configured contiguous ID block -- {'train': [2407, 8206], 'validation': [8207, 9006], 'test': [9007, 10006]}
+[PASS] audit lists every generated patient exactly once -- {'test': 1000, 'train': 5800, 'validation': 800}
+[PASS] patients absent from CSV have n_exported_rows == 0 in audit -- generated-but-no-rows patients: {'train': 31, 'validation': 3, 'test': 4}
+   file sizes (MB): synthetic_sae_v3_all.csv=343.4, synthetic_sae_v3_test.csv=45.4, synthetic_sae_v3_train.csv=262.1, synthetic_sae_v3_validation.csv=35.9
+[PASS] live files: 29 columns (id, time, 27 features), NO target columns, 432 rows, 5-min grid, finite, ids PT10007-PT10012
+[PASS] live patients disjoint from modelling patients
+[PASS] live_answer_key.csv covers the 6 live patients
+
+TIME-SERIES VERIFICATION
+[PASS] chronological order and one contiguous block per patient, sorted by patient id
+[PASS] consecutive observations exactly 5 minutes apart; first observation at minute 5; no gaps
+   observations/patient: min 1, median 334, max 432; duration h: median 27.8, p5 4.7, p95 35.2
+[PASS] recording duration varies across patients (not a fixed length) -- 431 distinct lengths
+
+PHYSIOLOGICAL VERIFICATION
+[PASS] EEG relative powers sum to 1 (max abs deviation <= 1e-6) -- max dev 2.22e-16
+[PASS] all four EEG band powers strictly positive (alpha/delta defined) -- min 0.0007
+[PASS] alpha/delta ratio == alpha/delta (<= 5.1e-5 rounding error) -- max err 5.00e-05
+[PASS] MAP == (SBP + 2 DBP)/3 (<= 0.0051 rounding error) -- max err 0.0033
+[PASS] SBP > DBP in every row -- min pulse pressure 14.0
+[PASS] DBP <= MAP <= SBP in every row
+[PASS] mean RR == 60000 / heart rate (<= 0.051 ms rounding) -- max err 0.0500 ms
+[PASS] binary indicators valid (sex, ventilation, vasopressor, targets in {0,1}); sedation in {0,1,2,3}
+[PASS] age, sex, comorbidity count constant within each patient
+[PASS] age integer within 18-95; comorbidity count non-negative integer -- comorbidity range 0-8
+[PASS] all features inside the candidate simulation ranges
+[PASS] no pile-up of values exactly on the candidate bounds (max fraction exactly at a bound <= 0.5%) -- max exact-bound fraction 0.00185
+   largest fraction within 1% of a candidate bound: eeg_burst_suppression_pct = 0.8564 (details in ranges_v3.csv)
+   raw simulated values that crossed a bound before smooth confinement (from generator log; fraction of simulated steps): heart_rate_bpm 0.0031, sbp_mmhg 0.0021, dbp_mmhg 0.0000, map_mmhg 0.0019, spo2_pct 0.0087, respiratory_rate_bpm 0.0000, temperature_c 0.0001, ecg_rmssd_ms 0.0003, ecg_sdnn_ms 0.0012
+[PASS] laboratory columns equal the last-observation-carried-forward of results AVAILABLE at that time (no back-fill from future results) -- mismatching rows: {'lactate': 0, 'glucose': 0, 'creatinine': 0}
+[PASS] laboratory result_available >= sample minute in metadata
+[PASS] initial laboratory results available at monitoring start (complete-data benchmark assumption)
+   fraction of consecutive 5-min rows in which a laboratory value changed: lactate_mmol_l=0.012, glucose_mg_dl=0.015, creatinine_mg_dl=0.003
+   measurements per patient (exported span): creatinine 1.9, glucose 5.6, lactate 5.0
+   within-patient temporal autocorrelation (patient-demeaned; lag 5 min / 1 h / 6 h):
+     heart_rate_bpm           0.93 / 0.59 / 0.05
+     map_mmhg                 0.84 / 0.18 / -0.01
+     spo2_pct                 0.77 / 0.43 / 0.03
+     respiratory_rate_bpm     0.84 / 0.38 / 0.02
+     temperature_c            0.93 / 0.77 / 0.03
+     eeg_delta_rel_power      0.88 / 0.56 / 0.09
+     eeg_spectral_entropy     0.97 / 0.82 / 0.20
+     eeg_mean_coherence       0.85 / 0.44 / 0.02
+     ecg_rmssd_ms             0.82 / 0.41 / -0.01
+     ecg_sdnn_ms              0.84 / 0.39 / -0.06
+[PASS] physiological series are temporally autocorrelated (lag-5-min autocorrelation > 0.5 for every checked variable)
+   treatment-associated changes (descriptive, not causal; mean of 12 rows after minus 12 rows before):
+     after vasopressor start: map_mmhg +8.10 (SE 0.36, n=392), heart_rate_bpm +1.61 (SE 0.26, n=392), lactate_mmol_l +0.03 (SE 0.01, n=392)
+     after sedation increase: eeg_delta_rel_power +0.04 (SE 0.00, n=1359), eeg_spectral_entropy -0.04 (SE 0.00, n=1359), heart_rate_bpm -0.84 (SE 0.13, n=1359)
+     after ventilation start: spo2_pct +2.96 (SE 0.13, n=83), respiratory_rate_bpm -5.46 (SE 0.25, n=83)
+[PASS] vasopressor start is followed by a MAP increase, sedation increase by a delta-power increase (sanity of treatment mechanisms)
+
+OUTCOME VERIFICATION (targets re-derived from audit_v3.csv onset times)
+[PASS] every target (6h/12h/24h) reconstructed from onset time matches the CSV -- mismatches {'target_sae_6h': 0, 'target_sae_12h': 0, 'target_sae_24h': 0}
+[PASS] nested targets: target_6h <= target_12h <= target_24h in every row
+[PASS] no post-onset (or at-onset) rows exported for event patients -- event rows checked: 638,185
+[PASS] follow-up sufficient for all three horizons on every exported row (no unknown outcome labelled 0) -- rows with insufficient follow-up: 0
+[PASS] audit n_exported_rows / exported_duration / n_eligible_windows match the CSV
+[PASS] audit onset times lie on the 5-minute grid and after minute 0
+[PASS] event patients: exported duration < onset; censored patients have follow-up end < 3600 min and no event
+split                                       train  validation    test  all_modelling
+patients_generated                           5800         800    1000         7600.0
+patients_with_exported_rows                  5769         797     996         7562.0
+patients_eligible_for_training               5384         750     932         7066.0
+exported_rows                             1755768      240304  304349      2300421.0
+eligible_windows                          1358826      185184  235889      1779899.0
+sae_event_patients                           2169         322     383         2874.0
+event_rate_patients                         0.374      0.4025   0.383         0.3782
+early_onset_before_first_window               357          46      65          468.0
+onset_within_12h                              719         114     133          966.0
+censored_before_60h                           160          19      24          203.0
+pos_windows_6h                              74318       10550   13075        97943.0
+pos_windows_12h                            137284       18902   23710       179896.0
+pos_windows_24h                            235953       33413   40871       310237.0
+neg_windows_12h                           1221542      166282  212179      1600003.0
+prevalence_6h                              0.0547       0.057  0.0554          0.055
+prevalence_12h                              0.101      0.1021  0.1005         0.1011
+prevalence_24h                             0.1736      0.1804  0.1733         0.1743
+patients_with_positive_window_12h            1471         216     253         1940.0
+patients_without_any_positive_window_12h     3913         534     679         5126.0
+   patient-level SAE event rate by simulation scenario (audit only; never a model input):
+                       patients  event_rate  early_onset
+simulation_scenario                                     
+autonomic                   555       0.360           24
+circulatory                1294       0.444           82
+metabolic                   919       0.370           57
+mixed_multisystem          1281       0.608          168
+neurological                660       0.427           35
+recovering_responsive      1003       0.190           33
+respiratory                1115       0.372           58
+stable                      773       0.120           11
+[PASS] outcomes are probabilistic within every scenario (0 < event rate < 1 for all 8 scenarios)
+[PASS] early-onset SAE (before a full 6-h window) occurs and is documented rather than suppressed -- 468 patients (6.2%)
+
+LEAKAGE / SHORTCUT STRUCTURE CHECKS (no model involved)
+[PASS] canonical CSVs contain no scenario, version, split, onset or audit columns
+[PASS] no duplicated physiological trajectories (first 6 h of HR+MAP unique per patient) -- 7,562 patients
+[PASS] no hidden-state columns exported
+[PASS] laboratory values never ahead of availability time (see laboratory check above)
+   patients' first observed row is at minute 5 for every patient; final-recording-length / time-only shortcuts are quantified in diagnostics_v3.py (train+validation only).
+
+CORRELATION / TEMPORAL ANALYSIS (train + validation; correlation is NOT causation)
+                   x                   y  pearson_pooled  spearman_pooled  patient_level_pearson  within_patient_pearson  lag_of_max_abs_within_patient_r_minutes(x leads y)  max_abs_lagged_within_patient_r
+            map_mmhg eeg_delta_rel_power          -0.273           -0.247                 -0.350                  -0.045                                                 210                           -0.075
+            spo2_pct eeg_delta_rel_power          -0.297           -0.276                 -0.393                  -0.028                                                 330                           -0.081
+      lactate_mmol_l eeg_delta_rel_power           0.450            0.391                  0.463                   0.311                                                   0                            0.311
+eeg_spectral_entropy        ecg_rmssd_ms           0.443            0.668                  0.511                   0.219                                                   0                            0.219
+      heart_rate_bpm            map_mmhg          -0.495           -0.480                 -0.581                  -0.273                                                   0                           -0.273
+        ecg_rmssd_ms         ecg_sdnn_ms           0.770            0.794                  0.848                   0.600                                                   0                            0.600
+eeg_spectral_entropy eeg_delta_rel_power          -0.814           -0.771                 -0.843                  -0.724                                                   0                           -0.724
+      lactate_mmol_l    creatinine_mg_dl           0.267            0.261                  0.290                   0.234                                                 360                            0.336
+      heart_rate_bpm       temperature_c           0.456            0.452                  0.479                   0.366                                                   0                            0.366
+
+clinical_reference_comparison.csv written (simulated statistics from the TRAIN split; published values transcribed from the cited papers; cohorts, definitions and time windows differ -- see limitations column).
+
+====================================================================================================
+SUMMARY: 49 of 49 executed checks passed; 0 failed.  Runtime 44s
+
+====================================================================================================
+ADDITIONAL CHECKS EXECUTED OUTSIDE verify_export.py (results copied from the actual runs)
+
+1. Generator self-tests (python generate_v3.py --self-test):
+   self-test determinism_same_seed: PASS
+   self-test batch_size_invariance: PASS
+   self-test outcome_draws_do_not_change_any_feature: PASS
+   self-test outcome_draws_do_change_onsets: PASS
+   self-test future_invariance_features_up_to_step_300: PASS
+   (determinism with identical seed; per-patient RNG streams make results independent of batch size; replacing ONLY the outcome random
+   draws changes onsets but leaves every exported feature array bit-identical => outcomes never feed back into physiology; truncating the
+   future leaves the past bit-identical => observations depend only on present/past states.)
+
+2. Reproducibility: validation split regenerated from scratch with seed 20261226 (python generate_v3.py --out-dir /tmp/repro --splits validation)
+   SHA-256 638760850223b29d44ce2576fd8629773036f136760e484ecaf439b7913b8262 == shipped synthetic_sae_v3_validation.csv.
+   The six live CSVs and live_answer_key.csv regenerated byte-identical.
+
+3. Merge with the REAL V2 files (SAE_synthetic_v2.zip, 1,920/240/240 patients): merge_v2_v3.py executed: 111 checks PASS, 0 warnings, 0 failures.
+   combined_train.csv          7,689 patients  2,491,993 rows
+   combined_validation.csv     1,037 patients    333,978 rows
+   v2_frozen_test.csv            240 patients     94,362 rows
+   v3_fresh_test.csv             996 patients    304,349 rows
+   Not verifiable from the CSVs alone (read from V2's own README/generator instead): V2 follow-up = hazard through hour 60, export <= 36 h, full horizon at the last row.
+
+4. Model-bias diagnostics (diagnostics_v3.py; train + validation only; run once) -> diagnostics_report.txt.
+   Parameter sensitivity (sensitivity_v3.py; separate cohorts) -> sensitivity_report.txt.
+
+NOT EXECUTED / OUT OF SCOPE: access to MIMIC-IV, MIMIC-IV-Waveform or HEEDB patient-level data (restricted); training of any LSTM/GRU/TCN/Transformer;
+replay of the live files in a FastAPI dashboard; matched-size V2/V3 experiments; robustness variants beyond the validation split.
+History: an earlier generation failed the candidate-bound check for MAP (0.085 % of rows < 35 mmHg). The generator was corrected
+(MAP bounded before SBP/DBP are derived), the dataset regenerated and re-verified (49/49) before any diagnostics were run.

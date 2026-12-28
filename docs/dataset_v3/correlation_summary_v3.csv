@@ -1,0 +1,10 @@
+x,y,pearson_pooled,spearman_pooled,patient_level_pearson,within_patient_pearson,lag_of_max_abs_within_patient_r_minutes(x leads y),max_abs_lagged_within_patient_r
+map_mmhg,eeg_delta_rel_power,-0.273,-0.247,-0.35,-0.045,210,-0.075
+spo2_pct,eeg_delta_rel_power,-0.297,-0.276,-0.393,-0.028,330,-0.081
+lactate_mmol_l,eeg_delta_rel_power,0.45,0.391,0.463,0.311,0,0.311
+eeg_spectral_entropy,ecg_rmssd_ms,0.443,0.668,0.511,0.219,0,0.219
+heart_rate_bpm,map_mmhg,-0.495,-0.48,-0.581,-0.273,0,-0.273
+ecg_rmssd_ms,ecg_sdnn_ms,0.77,0.794,0.848,0.6,0,0.6
+eeg_spectral_entropy,eeg_delta_rel_power,-0.814,-0.771,-0.843,-0.724,0,-0.724
+lactate_mmol_l,creatinine_mg_dl,0.267,0.261,0.29,0.234,360,0.336
+heart_rate_bpm,temperature_c,0.456,0.452,0.479,0.366,0,0.366

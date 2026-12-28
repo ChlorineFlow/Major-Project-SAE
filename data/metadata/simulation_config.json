@@ -1,0 +1,460 @@
+{
+ "dataset": "SAE Synthetic Dataset V3 (SIMULATED data; not patient data)",
+ "generator_version": "3.0.0",
+ "dataset_version": "V3",
+ "created_utc": "2026-12-27T03:53:19Z",
+ "master_seed": 20261226,
+ "rng": "numpy PCG64; one SeedSequence([master_seed, 3, patient_number]) stream per patient",
+ "patient_counts": {
+  "train": 5800,
+  "validation": 800,
+  "test": 1000,
+  "live": 6
+ },
+ "patient_id_blocks": {
+  "first_modelling_id": 2407,
+  "train": [
+   2407,
+   8206
+  ],
+  "validation": [
+   8207,
+   9006
+  ],
+  "test": [
+   9007,
+   10006
+  ],
+  "live_first": 10007
+ },
+ "split_assignment": "contiguous patient-id blocks; patients are i.i.d. draws so blocks are equivalent to a random split",
+ "time_grid_minutes": 5,
+ "outcome_follow_up_hours": 60.0,
+ "observation_window_rows": 72,
+ "exported_monitoring_hours": [
+  24.0,
+  36.0
+ ],
+ "live_rows_per_patient": 432,
+ "scenario_names": [
+  "circulatory",
+  "respiratory",
+  "neurological",
+  "metabolic",
+  "autonomic",
+  "mixed_multisystem",
+  "recovering_responsive",
+  "stable"
+ ],
+ "scenario_columns": [
+  "S0",
+  "dU",
+  "rho",
+  "t_resp_h",
+  "vH",
+  "vR",
+  "vM",
+  "vN",
+  "vA",
+  "epiH",
+  "epiR",
+  "epiM"
+ ],
+ "scenario_table": [
+  [
+   1.1,
+   0.5,
+   0.35,
+   14.0,
+   1.8,
+   0.8,
+   1.0,
+   1.0,
+   1.0,
+   2.5,
+   0.6,
+   0.8
+  ],
+  [
+   1.0,
+   0.45,
+   0.35,
+   16.0,
+   0.8,
+   1.9,
+   1.0,
+   1.0,
+   0.9,
+   0.6,
+   2.5,
+   0.8
+  ],
+  [
+   0.9,
+   0.4,
+   0.3,
+   18.0,
+   0.9,
+   0.9,
+   0.9,
+   1.9,
+   1.1,
+   0.8,
+   0.8,
+   0.8
+  ],
+  [
+   1.0,
+   0.45,
+   0.3,
+   16.0,
+   0.9,
+   0.9,
+   1.9,
+   1.1,
+   0.9,
+   0.8,
+   0.8,
+   2.5
+  ],
+  [
+   0.95,
+   0.4,
+   0.3,
+   16.0,
+   1.0,
+   0.9,
+   1.0,
+   1.1,
+   1.9,
+   1.0,
+   0.8,
+   0.8
+  ],
+  [
+   1.4,
+   0.7,
+   0.25,
+   22.0,
+   1.4,
+   1.4,
+   1.4,
+   1.4,
+   1.3,
+   1.6,
+   1.6,
+   1.6
+  ],
+  [
+   1.0,
+   0.1,
+   0.75,
+   5.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8,
+   0.8,
+   0.8
+  ],
+  [
+   0.55,
+   0.05,
+   0.4,
+   10.0,
+   0.6,
+   0.6,
+   0.6,
+   0.7,
+   0.7,
+   0.3,
+   0.3,
+   0.3
+  ]
+ ],
+ "parameters": {
+  "scen_probs": [
+   0.17,
+   0.14,
+   0.09,
+   0.12,
+   0.08,
+   0.17,
+   0.13,
+   0.1
+  ],
+  "mon_lo_h": 24.0,
+  "mon_hi_h": 36.0,
+  "p_censor": 0.04,
+  "censor_lo_h": 18.0,
+  "censor_hi_h": 59.0,
+  "delay_scale": 1.0,
+  "hazard_scale": 4.0,
+  "hz_c_bg": 0.0004,
+  "hz_c_neu": 0.03,
+  "hz_p_neu": 2.2,
+  "hz_c_hem": 0.01,
+  "hz_c_res": 0.008,
+  "hz_c_met": 0.007,
+  "hz_c_aut": 0.0008,
+  "hz_c_sys": 0.0005,
+  "hz_c_sed": 0.001,
+  "hz_c_i1": 0.04,
+  "hz_c_i2": 0.015,
+  "hz_c_i3": 0.008,
+  "hz_rec": 12.0,
+  "hz_age_per_decade": 0.22,
+  "hz_cm": 0.08,
+  "hz_male": 0.0,
+  "hz_frailty_sd": 0.55,
+  "tau_H": 2.0,
+  "tau_R": 3.0,
+  "tau_M": 6.0,
+  "tau_A": 3.0,
+  "tau_L": 2.5,
+  "tau_G": 3.0,
+  "tau_K": 14.0,
+  "tau_C": 6.0,
+  "tau_N": 2.0,
+  "w_pd": 0.95,
+  "w_hx": 0.85,
+  "w_met": 0.75,
+  "w_si": 0.38,
+  "gam_N": 3.0,
+  "mu_H": 20.0,
+  "vent_gain": 0.45,
+  "kappa0": 0.9,
+  "kappa_lam": 0.9
+ },
+ "calibration": {
+  "purpose": "set the overall marginal SAE incidence only; no machine-learning model, no exported patient and no test cohort was used",
+  "calibration_stream": "patient numbers 6,000,000-6,002,999 under master seed 20261226 (never exported)",
+  "design_target": "about 40% of simulated septic patients with first SAE onset within 60 h (published SAE incidences span roughly 9-76% depending on definition)",
+  "tuned_parameter": "hazard_scale (multiplies exposure-driven pathways only)",
+  "history": "hazard_scale 4.0 chosen after exploratory runs of 1.0-5.0 judged only on incidence and onset-time profile",
+  "achieved_with_hazard_scale_4.0": {
+   "n": 3000,
+   "incidence_60h": 0.403,
+   "onset_le_6h": 0.073,
+   "onset_le_12h": 0.14,
+   "onset_le_24h": 0.247,
+   "onset_le_36h": 0.32,
+   "median_onset_h": 18.7
+  }
+ },
+ "soft_physiological_bounds": {
+  "heart_rate_bpm": [
+   35,
+   170,
+   2.0
+  ],
+  "sbp_mmhg": [
+   50,
+   190,
+   2.5
+  ],
+  "dbp_mmhg": [
+   20,
+   125,
+   1.5
+  ],
+  "map_mmhg": [
+   35,
+   145,
+   2.0
+  ],
+  "spo2_pct": [
+   80,
+   100,
+   0.6
+  ],
+  "respiratory_rate_bpm": [
+   5,
+   45,
+   0.8
+  ],
+  "temperature_c": [
+   34.5,
+   41.0,
+   0.12
+  ],
+  "lactate_mmol_l": [
+   0.4,
+   18.0,
+   0.1
+  ],
+  "glucose_mg_dl": [
+   40,
+   400,
+   3.0
+  ],
+  "creatinine_mg_dl": [
+   0.2,
+   10.0,
+   0.05
+  ],
+  "ecg_rmssd_ms": [
+   2,
+   180,
+   0.6
+  ],
+  "ecg_sdnn_ms": [
+   3,
+   220,
+   0.8
+  ],
+  "eeg_spectral_entropy": [
+   0.0,
+   1.0,
+   0.012
+  ],
+  "eeg_mean_coherence": [
+   0.0,
+   1.0,
+   0.02
+  ],
+  "eeg_burst_suppression_pct": [
+   0.0,
+   100.0,
+   0.3
+  ]
+ },
+ "clip_stats_raw_values_crossing_bounds": {
+  "heart_rate_bpm": {
+   "n": 5472000,
+   "frac_below": 0.0,
+   "frac_above": 0.0030553728070175437
+  },
+  "sbp_mmhg": {
+   "n": 5472000,
+   "frac_below": 0.0020553728070175437,
+   "frac_above": 0.0
+  },
+  "dbp_mmhg": {
+   "n": 5472000,
+   "frac_below": 1.8274853801169592e-07,
+   "frac_above": 1.8274853801169592e-07
+  },
+  "map_mmhg": {
+   "n": 5472000,
+   "frac_below": 0.0019466374269005847,
+   "frac_above": 0.0
+  },
+  "spo2_pct": {
+   "n": 5472000,
+   "frac_below": 9.173976608187134e-05,
+   "frac_above": 0.008591191520467837
+  },
+  "respiratory_rate_bpm": {
+   "n": 5472000,
+   "frac_below": 2.9788011695906434e-05,
+   "frac_above": 0.0
+  },
+  "temperature_c": {
+   "n": 5472000,
+   "frac_below": 0.00014016812865497077,
+   "frac_above": 0.0
+  },
+  "lactate_mmol_l": {
+   "n": 0,
+   "frac_below": 0.0,
+   "frac_above": 0.0
+  },
+  "glucose_mg_dl": {
+   "n": 0,
+   "frac_below": 0.0,
+   "frac_above": 0.0
+  },
+  "creatinine_mg_dl": {
+   "n": 0,
+   "frac_below": 0.0,
+   "frac_above": 0.0
+  },
+  "ecg_rmssd_ms": {
+   "n": 5472000,
+   "frac_below": 0.0,
+   "frac_above": 0.00028033625730994154
+  },
+  "ecg_sdnn_ms": {
+   "n": 5472000,
+   "frac_below": 0.001092470760233918,
+   "frac_above": 0.00012445175438596492
+  },
+  "eeg_spectral_entropy": {
+   "n": 5472000,
+   "frac_below": 0.0,
+   "frac_above": 0.0
+  },
+  "eeg_mean_coherence": {
+   "n": 5472000,
+   "frac_below": 0.0,
+   "frac_above": 0.0
+  },
+  "eeg_burst_suppression_pct": {
+   "n": 5472000,
+   "frac_below": 0.0,
+   "frac_above": 0.0
+  }
+ },
+ "column_order": [
+  "patient_id",
+  "minutes_since_sepsis",
+  "age_years",
+  "sex_male",
+  "comorbidity_count",
+  "mechanical_ventilation",
+  "sedation_level_sim_0_3",
+  "vasopressor_exposure",
+  "eeg_delta_rel_power",
+  "eeg_theta_rel_power",
+  "eeg_alpha_rel_power",
+  "eeg_beta_rel_power",
+  "eeg_alpha_delta_ratio",
+  "eeg_burst_suppression_pct",
+  "eeg_spectral_entropy",
+  "eeg_mean_coherence",
+  "ecg_mean_rr_ms",
+  "ecg_rmssd_ms",
+  "ecg_sdnn_ms",
+  "heart_rate_bpm",
+  "sbp_mmhg",
+  "dbp_mmhg",
+  "map_mmhg",
+  "spo2_pct",
+  "respiratory_rate_bpm",
+  "temperature_c",
+  "lactate_mmol_l",
+  "glucose_mg_dl",
+  "creatinine_mg_dl",
+  "target_sae_6h",
+  "target_sae_12h",
+  "target_sae_24h"
+ ],
+ "rounding": "HR/SBP/DBP/SpO2/RR/RMSSD/SDNN/RR-interval 1 dp; MAP 2 dp; EEG fractions/ratio/entropy/coherence 4 dp; BSR 2 dp; temperature 2 dp; lactate 1 dp; glucose integer; creatinine 2 dp; beta = 1 - (delta+theta+alpha)",
+ "environment": {
+  "python": "3.12.3",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+ },
+ "command_line": "generate_v3.py --out-dir . --seed 20261226 --finalize-only",
+ "generator_script_sha256": "f609fdbb1624e0220494b8b61738e3d5ea1f1fc7c89a5dd15ef555d5d7fb8a3c",
+ "sha256_of_data_files": {
+  "audit_v3.csv": "359869069ab7d6dcfa852b0aec6e0273e1e07b2b48c3ac308ae6e2f65d881caa",
+  "laboratory_metadata.csv": "ea7c2f2d440c4c69ad3ffc6799ab6d0efd9f44e5abfec3412645fb7659e51458",
+  "latent_trajectories_sample_v3.csv.gz": "bd33efea1be8c1cdea745f37e2831d80050cd2983ef1078d228225999e42a3af",
+  "live_answer_key.csv": "ee6baad3cca96102f195e0610a2c4749f1cb42e2368e47a95f45d2ff5629efc5",
+  "synthetic_live_PT10007.csv": "0d925626a94f51d94096e4250fcdf8a9a223b60cd1d32265e1a8c5d976e4c001",
+  "synthetic_live_PT10008.csv": "719f49513859f77b8ed5ee6c8269e19b092049b472d8228d273a9864c487c511",
+  "synthetic_live_PT10009.csv": "c18e02dfcb8ea474451adb2cbf5dbdedacf16b3d7dcefa5a025ad2be520bee5f",
+  "synthetic_live_PT10010.csv": "404cf9544c4035e761d5e632b743de2723c5cbef2ab8fd37ee8c16d5b4ffac02",
+  "synthetic_live_PT10011.csv": "c4e8c2d6d9cc1dc21e7645c6816f645d4065dd2810e582a262417bc02e19f3b5",
+  "synthetic_live_PT10012.csv": "212587312a3f3513e1828a53ceebe9634013133141ea65403b0e8aec2045f130",
+  "synthetic_sae_v3_all.csv": "9a5b5ea13a98d7a12b85788259c1accbb069c76b7a68b740344e2db2db107439",
+  "synthetic_sae_v3_test.csv": "071cf6dc73ae5391c3e6d4ec57bbc25e62077ea3ce64b973811d64846b23c10a",
+  "synthetic_sae_v3_train.csv": "8a7e9bf16740e89180d4e7b1dcad0654c39626fe2489073804a260a41f2d247f",
+  "synthetic_sae_v3_validation.csv": "638760850223b29d44ce2576fd8629773036f136760e484ecaf439b7913b8262"
+ }
+}

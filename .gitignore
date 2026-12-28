@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/
+checkpoints/
+runs/**/*.joblib
+runs/**/*.pt
+runs/**/*.pth
+runs/**/*.npz
+reports/test/predictions/
+*.zip
+*.csv.gz

@@ -1,0 +1,95 @@
+SAE V3 MODEL-SPECIFIC-BIAS DIAGNOSTICS (SIMULATED DATA; TRAIN fit -> VALIDATION evaluation; fresh TEST NOT USED)
+====================================================================================================
+Windows: 226,482 train / 30,863 validation (every 30 min, 6-h history); primary target = target_sae_12h; validation prevalence 0.102.
+Reference models are untuned defaults and are reported ONCE. They must not be used to adjust the simulator.
+
+A. REFERENCE MODELS (target_sae_12h)
+  Logistic Regression 28 features                         AP 0.266 [0.221-0.328], AUROC 0.767 [0.731-0.805]
+  Logistic Regression 40 features                         AP 0.265, AUROC 0.767
+  Logistic Regression 55 features                         AP 0.269 [0.224-0.333], AUROC 0.768 [0.732-0.807]
+  XGBoost 28 features                                     AP 0.254 [0.218-0.319], AUROC 0.761 [0.718-0.798]
+  XGBoost 40 features                                     AP 0.250, AUROC 0.760
+  XGBoost 55 features                                     AP 0.262 [0.221-0.333], AUROC 0.767 [0.729-0.806]
+  Logistic Regression 55 features, target 6h              AP 0.155, AUROC 0.764  (prevalence 0.057)
+  Logistic Regression 55 features, target 24h             AP 0.459, AUROC 0.783  (prevalence 0.180)
+  Constant probability                                    AP 0.102, AUROC 0.500
+
+  Best single features (latest value or 6-h mean, direction fixed on training data):
+    eeg_delta_rel_power                        AP 0.241 AUROC 0.720 (higher=riskier)
+    eeg_delta_rel_power__6h_mean               AP 0.240 AUROC 0.711 (higher=riskier)
+    eeg_spectral_entropy                       AP 0.230 AUROC 0.733 (lower=riskier)
+    eeg_alpha_delta_ratio                      AP 0.224 AUROC 0.723 (lower=riskier)
+    eeg_spectral_entropy__6h_mean              AP 0.221 AUROC 0.722 (lower=riskier)
+    eeg_beta_rel_power                         AP 0.218 AUROC 0.722 (lower=riskier)
+    eeg_alpha_rel_power                        AP 0.217 AUROC 0.715 (lower=riskier)
+    eeg_alpha_delta_ratio__6h_mean             AP 0.206 AUROC 0.706 (lower=riskier)
+    eeg_beta_rel_power__6h_mean                AP 0.200 AUROC 0.706 (lower=riskier)
+    eeg_alpha_rel_power__6h_mean               AP 0.199 AUROC 0.699 (lower=riskier)
+
+B. TEMPORAL ORDER, MODALITIES, NONLINEARITY (XGBoost unless stated)
+  temporal: latest values only (28, no history)                                              AP 0.254 AUROC 0.761
+  temporal: 6-h means only (27, no latest values)                                            AP 0.242 AUROC 0.755
+  temporal: latest + 6-h means (55)                                                          AP 0.262 AUROC 0.767
+  temporal: latest + 6 ordered hourly means per feature (190)                                AP 0.267 AUROC 0.764
+  temporal: same 190 features but hourly order SHUFFLED within each window (control)         AP 0.252 AUROC 0.760
+  modality: EEG only (8), latest + 6-h mean                                                  AP 0.208 AUROC 0.734
+  modality: ECG+vitals only (10), latest + 6-h mean                                          AP 0.190 AUROC 0.695
+  modality: context+labs only (9), latest + 6-h mean                                         AP 0.226 AUROC 0.719
+  modality: EEG + ECG/vitals (18), latest + 6-h mean                                         AP 0.226 AUROC 0.745
+  modality: EEG + context/labs (17), latest + 6-h mean                                       AP 0.249 AUROC 0.749
+  modality: ECG/vitals + context/labs (19), latest + 6-h mean                                AP 0.246 AUROC 0.741
+  modality: all three modalities (27), latest + 6-h mean                                     AP 0.260 AUROC 0.761
+  nonlinearity: Logistic Regression on the same 55 features                                  AP 0.269 AUROC 0.768
+
+C. SHORTCUTS / CONFOUNDING
+  time only (minutes since sepsis), XGBoost                              AP 0.118 AUROC 0.548
+  age, sex, comorbidity only, XGBoost                                    AP 0.185 AUROC 0.680
+  ventilation, sedation, vasopressor flags only, XGBoost                 AP 0.152 AUROC 0.609
+  LEAK DEMONSTRATION: (final recorded minute - current minute), not available prospectively: AUROC 0.808, AP 0.247
+  final recorded minute alone, not available prospectively: AUROC 0.842
+  12h prevalence by time since sepsis: {'(359, 720]': 0.12442022263450835, '(720, 1080]': 0.09655966236091572, '(1080, 1440]': 0.09580675804043969, '(1440, 1800]': 0.0937208869014347, '(1800, 2160]': 0.06828978622327792}
+  NOT EXECUTED: no V2 file supplied (use --v2-train PATH)
+
+  Positive-vs-negative overlap (validation windows, latest values; overlap 1 = identical distributions):
+    eeg_spectral_entropy         AUROC 0.267  Cohen d -0.82  overlap 0.64
+    eeg_alpha_delta_ratio        AUROC 0.277  Cohen d -0.57  overlap 0.66
+    eeg_beta_rel_power           AUROC 0.278  Cohen d -0.78  overlap 0.66
+    eeg_delta_rel_power          AUROC 0.720  Cohen d +0.82  overlap 0.69
+    eeg_alpha_rel_power          AUROC 0.285  Cohen d -0.75  overlap 0.67
+    ecg_rmssd_ms                 AUROC 0.320  Cohen d -0.60  overlap 0.74
+    ecg_sdnn_ms                  AUROC 0.324  Cohen d -0.59  overlap 0.75
+    eeg_mean_coherence           AUROC 0.325  Cohen d -0.63  overlap 0.73
+    age_years                    AUROC 0.670  Cohen d +0.61  overlap 0.68
+    comorbidity_count            AUROC 0.653  Cohen d +0.56  overlap 0.77
+    spo2_pct                     AUROC 0.358  Cohen d -0.49  overlap 0.79
+    lactate_mmol_l               AUROC 0.626  Cohen d +0.35  overlap 0.79
+
+  Delayed cross-modal event studies (descriptive):
+    sustained hypotension (MAP<60 for >=30 min, preceded by 1 h >=62) vs matched non-hypotensive control times: {"n_episodes": 822, "n_controls": 2368, "delta_power_change_2to4h_after_minus_1h_before_episode": 0.0417, "control": 0.0104, "difference_in_differences": 0.0313, "SE": 0.0036, "entropy_change_DiD": -0.0456}
+    sustained hypoxaemia (SpO2<90 for >=30 min, preceded by 1 h >=93) vs control: {"n_episodes": 365, "n_controls": 2172, "delta_power_change_2to4h_after_minus_1h_before_episode": 0.0585, "control": 0.0098, "difference_in_differences": 0.0487, "SE": 0.0055, "entropy_change_DiD": -0.0488}
+
+D. V2 vs V3 (V2 = your uploaded SAE_synthetic_v2.zip; validation cohorts only, V3 test untouched)
+  Dataset-version identifiability: AUROC 1.000 (0.5 = indistinguishable; XGBoost on the 27 row-level features, patient-disjoint)
+  Largest standardised mean differences (V3 minus V2):
+    spo2_pct                     SMD -1.47  single-feature AUROC 0.155
+    ecg_sdnn_ms                  SMD -1.42  single-feature AUROC 0.123
+    ecg_rmssd_ms                 SMD -1.19  single-feature AUROC 0.153
+    sbp_mmhg                     SMD -1.08  single-feature AUROC 0.226
+    map_mmhg                     SMD -0.68  single-feature AUROC 0.315
+    heart_rate_bpm               SMD +0.56  single-feature AUROC 0.630
+    ecg_mean_rr_ms               SMD -0.55  single-feature AUROC 0.370
+    eeg_alpha_delta_ratio        SMD +0.50  single-feature AUROC 0.635
+  12 h-target window prevalence: V2_train 0.136, V2_val 0.114, V3_train 0.101, V3_val 0.102
+  Cross-version transfer (28 predictors, untuned defaults):
+    train V2 train     LogReg28   -> V2 validation  AP 0.414 AUROC 0.828 (prevalence 0.114)
+    train V2 train     LogReg28   -> V3 validation  AP 0.232 AUROC 0.754 (prevalence 0.102)
+    train V2 train     XGBoost28  -> V2 validation  AP 0.369 AUROC 0.804 (prevalence 0.114)
+    train V2 train     XGBoost28  -> V3 validation  AP 0.238 AUROC 0.728 (prevalence 0.102)
+    train V3 train     LogReg28   -> V2 validation  AP 0.326 AUROC 0.778 (prevalence 0.114)
+    train V3 train     LogReg28   -> V3 validation  AP 0.266 AUROC 0.767 (prevalence 0.102)
+    train V3 train     XGBoost28  -> V2 validation  AP 0.301 AUROC 0.769 (prevalence 0.114)
+    train V3 train     XGBoost28  -> V3 validation  AP 0.254 AUROC 0.761 (prevalence 0.102)
+    train V2+V3 train  LogReg28   -> V2 validation  AP 0.391 AUROC 0.820 (prevalence 0.114)
+    train V2+V3 train  LogReg28   -> V3 validation  AP 0.265 AUROC 0.757 (prevalence 0.102)
+    train V2+V3 train  XGBoost28  -> V2 validation  AP 0.365 AUROC 0.808 (prevalence 0.114)
+    train V2+V3 train  XGBoost28  -> V3 validation  AP 0.246 AUROC 0.757 (prevalence 0.102)

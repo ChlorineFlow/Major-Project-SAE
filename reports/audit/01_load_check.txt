@@ -1,0 +1,75 @@
+# script: 01_load_check.py
+# run at: 2026-12-28T16:06:49
+# exit code: 0
+# git commit: 58b8a42 (clean)
+# python 3.13.2, numpy 2.5.5, pandas 3.1.2, Windows-11-10.0.26300-SP0
+
+Project root: C:\Dev\SAE_Major_Project
+
+[PASS] all 16 expected data files exist  (5 raw + 6 live + 5 metadata)
+
+--- train: synthetic_sae_v3_train.csv ---
+shape (1755768, 32), memory 532 MB
+float64    20
+int64      11
+str         1
+[PASS] train: 32 columns  (32)
+[PASS] train: column names and order exactly as documented
+[PASS] train: patient_id is text, every other column numeric
+[PASS] train: flag/count/target/minute columns are integer dtype  (not integer: [])
+[PASS] train: no missing or infinite values  (0 bad cells)
+[PASS] train: every patient_id looks like PT<number>
+[PASS] train: patient ids inside the documented block PT2407-PT8206  (found PT2407-PT8206)
+[PASS] train: row count equals counts_v3.csv  (1,755,768 vs 1,755,768)
+[PASS] train: patients with rows equals counts_v3.csv  (5,769 vs 5,769)
+[PASS] train: audit n_exported_rows adds up to the row count
+[PASS] train: audit patients with rows are exactly the CSV patients
+
+--- validation: synthetic_sae_v3_validation.csv ---
+shape (240304, 32), memory 73 MB
+float64    20
+int64      11
+str         1
+[PASS] validation: 32 columns  (32)
+[PASS] validation: column names and order exactly as documented
+[PASS] validation: patient_id is text, every other column numeric
+[PASS] validation: flag/count/target/minute columns are integer dtype  (not integer: [])
+[PASS] validation: no missing or infinite values  (0 bad cells)
+[PASS] validation: every patient_id looks like PT<number>
+[PASS] validation: patient ids inside the documented block PT8207-PT9006  (found PT8207-PT9006)
+[PASS] validation: row count equals counts_v3.csv  (240,304 vs 240,304)
+[PASS] validation: patients with rows equals counts_v3.csv  (797 vs 797)
+[PASS] validation: audit n_exported_rows adds up to the row count
+[PASS] validation: audit patients with rows are exactly the CSV patients
+
+--- test: synthetic_sae_v3_test.csv ---
+shape (304349, 32), memory 92 MB
+float64    20
+int64      11
+str         1
+[PASS] test: 32 columns  (32)
+[PASS] test: column names and order exactly as documented
+[PASS] test: patient_id is text, every other column numeric
+[PASS] test: flag/count/target/minute columns are integer dtype  (not integer: [])
+[PASS] test: no missing or infinite values  (0 bad cells)
+[PASS] test: every patient_id looks like PT<number>
+[PASS] test: patient ids inside the documented block PT9007-PT10006  (found PT9007-PT10006)
+[PASS] test: row count equals counts_v3.csv  (304,349 vs 304,349)
+[PASS] test: patients with rows equals counts_v3.csv  (996 vs 996)
+[PASS] test: audit n_exported_rows adds up to the row count
+[PASS] test: audit patients with rows are exactly the CSV patients
+
+--- replay (live) files ---
+[PASS] live PT10007: 29 columns, 432 rows, one patient, no target columns
+[PASS] live PT10008: 29 columns, 432 rows, one patient, no target columns
+[PASS] live PT10009: 29 columns, 432 rows, one patient, no target columns
+[PASS] live PT10010: 29 columns, 432 rows, one patient, no target columns
+[PASS] live PT10011: 29 columns, 432 rows, one patient, no target columns
+[PASS] live PT10012: 29 columns, 432 rows, one patient, no target columns
+
+--- metadata ---
+[PASS] audit has one row per generated patient plus the 6 live patients  (7,606 rows)
+[PASS] audit patient ids are unique
+[PASS] laboratory_metadata.csv has the documented columns
+
+SUMMARY: 43 of 43 checks passed (5 s)

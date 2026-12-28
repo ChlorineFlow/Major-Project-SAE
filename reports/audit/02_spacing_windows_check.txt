@@ -1,0 +1,75 @@
+# script: 02_spacing_windows_check.py
+# run at: 2026-12-28T16:07:20
+# exit code: 0
+# git commit: 58b8a42 (DIRTY (uncommitted changes))
+# python 3.13.2, numpy 2.5.5, pandas 3.1.2, Windows-11-10.0.26300-SP0
+
+
+--- train ---
+[PASS] train: rows sorted by patient id
+[PASS] train: each patient is one contiguous block  (5,769 blocks, 5,769 patients)
+[PASS] train: first reading of every patient is at minute 5
+[PASS] train: every step inside a patient is exactly 5 minutes (no gaps, repeats, reversals)  (0 bad steps)
+[PASS] train: all minutes are multiples of 5 and at most 2160  (max minute 2160)
+[PASS] train: no duplicate (patient, minute) pairs  (0 duplicates)
+rows per patient: min 1, median 334, max 432; duration (h): median 27.8, max 36.0
+[PASS] train: windows from run logic equal rows with minute >= 360  (1,358,826)
+[PASS] train: eligible windows equal counts_v3.csv  (1,358,826 vs 1,358,826)
+[PASS] train: positive 6 h windows equal counts_v3.csv  (74,318 vs 74,318)
+[PASS] train: positive 12 h windows equal counts_v3.csv  (137,284 vs 137,284)
+[PASS] train: positive 24 h windows equal counts_v3.csv  (235,953 vs 235,953)
+[PASS] train: 12 h window prevalence equals counts_v3.csv  (0.1010)
+[PASS] train: patients with at least one eligible window equal counts_v3.csv  (5,384)
+[PASS] train: patients with a positive 12 h window equal counts_v3.csv  (1,471)
+
+--- validation ---
+[PASS] validation: rows sorted by patient id
+[PASS] validation: each patient is one contiguous block  (797 blocks, 797 patients)
+[PASS] validation: first reading of every patient is at minute 5
+[PASS] validation: every step inside a patient is exactly 5 minutes (no gaps, repeats, reversals)  (0 bad steps)
+[PASS] validation: all minutes are multiples of 5 and at most 2160  (max minute 2160)
+[PASS] validation: no duplicate (patient, minute) pairs  (0 duplicates)
+rows per patient: min 2, median 333, max 432; duration (h): median 27.8, max 36.0
+[PASS] validation: windows from run logic equal rows with minute >= 360  (185,184)
+[PASS] validation: eligible windows equal counts_v3.csv  (185,184 vs 185,184)
+[PASS] validation: positive 6 h windows equal counts_v3.csv  (10,550 vs 10,550)
+[PASS] validation: positive 12 h windows equal counts_v3.csv  (18,902 vs 18,902)
+[PASS] validation: positive 24 h windows equal counts_v3.csv  (33,413 vs 33,413)
+[PASS] validation: 12 h window prevalence equals counts_v3.csv  (0.1021)
+[PASS] validation: patients with at least one eligible window equal counts_v3.csv  (750)
+[PASS] validation: patients with a positive 12 h window equal counts_v3.csv  (216)
+
+--- test ---
+[PASS] test: rows sorted by patient id
+[PASS] test: each patient is one contiguous block  (996 blocks, 996 patients)
+[PASS] test: first reading of every patient is at minute 5
+[PASS] test: every step inside a patient is exactly 5 minutes (no gaps, repeats, reversals)  (0 bad steps)
+[PASS] test: all minutes are multiples of 5 and at most 2160  (max minute 2160)
+[PASS] test: no duplicate (patient, minute) pairs  (0 duplicates)
+rows per patient: min 1, median 336, max 432; duration (h): median 28.0, max 36.0
+[PASS] test: windows from run logic equal rows with minute >= 360  (235,889)
+[PASS] test: eligible windows equal counts_v3.csv  (235,889 vs 235,889)
+[PASS] test: positive 6 h windows equal counts_v3.csv  (13,075 vs 13,075)
+[PASS] test: positive 12 h windows equal counts_v3.csv  (23,710 vs 23,710)
+[PASS] test: positive 24 h windows equal counts_v3.csv  (40,871 vs 40,871)
+[PASS] test: 12 h window prevalence equals counts_v3.csv  (0.1005)
+[PASS] test: patients with at least one eligible window equal counts_v3.csv  (932)
+[PASS] test: patients with a positive 12 h window equal counts_v3.csv  (253)
+
+--- across splits and files ---
+[PASS] no patient appears in two splits  ({'train&validation': 0, 'train&test': 0, 'validation&test': 0})
+[PASS] replay patients PT10007-PT10012 are in no split
+[PASS] audit dataset_split agrees with the file each patient is in  (0 disagreements)
+[PASS] audit patients per split equal patients_generated in counts_v3.csv  ({'test': 1000, 'train': 5800, 'validation': 800})
+[PASS] synthetic_sae_v3_all.csv equals train + validation + test, byte for byte
+
+Summary table (windows = eligible 72-row windows; 12 h target)
+     split    rows  patients  windows  positive_12h  prevalence_12h  patients_with_positive_window
+     train 1755768      5769  1358826        137284          0.1010                           1471
+validation  240304       797   185184         18902          0.1021                            216
+      test  304349       996   235889         23710          0.1005                            253
+
+SAE event patients per split (audit, includes early-onset patients with no window): {'test': 383, 'train': 2169, 'validation': 322}
+[PASS] selection criterion 4: test event patients with a positive window >= V2's 68  (V3 test 253)
+
+SUMMARY: 48 of 48 checks passed (6 s)

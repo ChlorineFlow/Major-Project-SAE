@@ -1,0 +1,46 @@
+# script: 06_audit_summary.py
+# run at: 2026-12-29T14:44:00
+# exit code: 0
+# git commit: 9e71f99 (clean)
+# python 3.13.2, numpy 2.5.5, pandas 3.1.2, Windows-11-10.0.26300-SP0
+
+                    script                                             checks exit      code state  PASS  FAIL                                                 summary line
+             01_load_check      files, schema, dtypes, missing values, counts    0 3a1660d (clean)    43     0                                 43 of 43 checks passed (5 s)
+  02_spacing_windows_check        5-minute spacing, windows, split separation    0 3a1660d (clean)    48     0                                 48 of 48 checks passed (2 s)
+03_value_consistency_check flags, ranges, exact formulas, laboratory schedule    0 3a1660d (clean)    80     0                                 80 of 80 checks passed (4 s)
+            04_label_audit         every target recomputed from the audit key    0 3a1660d (clean)    58     0                                 58 of 58 checks passed (2 s)
+         05_shortcut_audit                  shortcut and leakage measurements    0 29cc44f (clean)     2     0 2 of 2 structural checks passed; 8 baselines measured (31 s)
+
+[PASS] no stored temporal feature among the 32 columns (MAP change is computed from visible rows only)
+
+Dataset facts (from counts_v3.csv)
+     split  patients_generated  patients_with_exported_rows  patients_eligible_for_training  exported_rows  eligible_windows  pos_windows_12h  prevalence_12h  patients_with_positive_window_12h
+     train                5800                         5769                            5384        1755768           1358826           137284          0.1010                               1471
+validation                 800                          797                             750         240304            185184            18902          0.1021                                216
+      test                1000                          996                             932         304349            235889            23710          0.1005                                253
+
+Label summary (from 04)
+     split  patients_generated  patients_with_rows  event_patients  event_rate  early_onset_le_6h  onset_le_12h  censored  events_beyond_visible_record  earliest_onset_min  median_onset_h  pct_events_after_36h
+     train                5800                5769            2169      0.3740                357           719       160                           691                  10            19.3                  23.3
+validation                 800                 797             322      0.4025                 46           114        19                           103                  15            18.1                  23.6
+      test                1000                 996             383      0.3830                 65           133        24                           119                   5            19.8                  23.5
+
+Recorded duration (hours) by outcome, train (from 05)
+           outcome  count  mean    5%   50%   95%
+no SAE within 60 h 3600.0 29.47 24.25 29.83 35.33
+   SAE within 60 h 2169.0 18.54  2.00 19.25 33.67
+
+Shortcut measurements, validation (from 05)
+                                                                                     baseline target  prevalence         AP (95% CI)  AP_lift_over_prevalence      AUROC (95% CI) available_prospectively
+                                              elapsed time only (1-hour bins fitted on train)     6h      0.0570 0.068 [0.058-0.078]                     1.19 0.549 [0.509-0.592]                     yes
+                                              elapsed time only (1-hour bins fitted on train)    12h      0.1021 0.117 [0.099-0.135]                     1.14 0.543 [0.508-0.585]                     yes
+                                              elapsed time only (1-hour bins fitted on train)    24h      0.1804 0.198 [0.178-0.225]                     1.10 0.534 [0.515-0.559]                     yes
+                        elapsed time only, windows from hour 12 onward (post-hoc sensitivity)    12h      0.0935 0.097 [0.080-0.116]                     1.04 0.515 [0.483-0.555]                     yes
+                        static fields only: age, sex, comorbidity count (logistic regression)    12h      0.1021 0.200 [0.162-0.240]                     1.96 0.692 [0.652-0.725]                     yes
+laboratory clock only: number of new results in the window (logistic regression, upper bound)    12h      0.1021 0.151 [0.119-0.186]                     1.48 0.573 [0.537-0.616]                     yes
+                        LEAK: final recorded minute of the patient (shorter record = riskier)    12h      0.1021 0.638 [0.584-0.705]                     6.25 0.842 [0.805-0.879] NO (retrospective leak)
+                             LEAK: recorded time still to come, final minute - current minute    12h      0.1021 0.245 [0.218-0.272]                     2.40 0.808 [0.801-0.815] NO (retrospective leak)
+
+Wrote reports\audit\AUDIT_SUMMARY.md
+
+AUDIT STATUS: COMPLETE: every log is clean, exit code 0, no FAIL

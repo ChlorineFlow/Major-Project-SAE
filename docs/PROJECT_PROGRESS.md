@@ -13,3 +13,8 @@
 ## 2026-12-28 - Phase V3-2 (audit), script 03
 - 03_value_consistency_check: 80/80 PASS. Derived columns exact to rounding; labs are last-result-carried-forward with patient-specific schedules.
 - Findings F-005 to F-009 in docs/FINDINGS.md. Open: F-004 (record length) and F-009 (lab-change count) shortcut tests go in script 05.
+
+## 2026-12-29 - Phase V3-2 complete
+- 05_shortcut_audit: record length leak measured (AUROC 0.842, excluded from inputs); elapsed time AUROC 0.543; static fields lift 1.96; laboratory clock lift 1.48. 06_audit_summary: AUDIT STATUS COMPLETE, 231 checks pass.
+- Findings F-015 to F-019; F-004 and F-009 resolved. Assessment of V3 against the selection criteria: docs/DATASET_SELECTION_ASSESSMENT.md.
+- Decision: four reference rows in every results table (constant, elapsed-time-only, static-only, laboratory-clock-only).

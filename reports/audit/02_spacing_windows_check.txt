@@ -1,7 +1,7 @@
 # script: 02_spacing_windows_check.py
-# run at: 2026-12-28T16:07:20
+# run at: 2026-12-29T09:44:16
 # exit code: 0
-# git commit: 58b8a42 (DIRTY (uncommitted changes))
+# git commit: 3a1660d (clean)
 # python 3.13.2, numpy 2.5.5, pandas 3.1.2, Windows-11-10.0.26300-SP0
 
 
@@ -72,4 +72,4 @@ validation  240304       797   185184         18902          0.1021             
 SAE event patients per split (audit, includes early-onset patients with no window): {'test': 383, 'train': 2169, 'validation': 322}
 [PASS] selection criterion 4: test event patients with a positive window >= V2's 68  (V3 test 253)
 
-SUMMARY: 48 of 48 checks passed (6 s)
+SUMMARY: 48 of 48 checks passed (2 s)

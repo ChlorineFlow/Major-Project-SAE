@@ -1,7 +1,7 @@
 # script: 04_label_audit.py
-# run at: 2026-12-29T09:36:49
+# run at: 2026-12-29T09:44:26
 # exit code: 0
-# git commit: 3521058 (DIRTY (uncommitted changes))
+# git commit: 3a1660d (clean)
 # python 3.13.2, numpy 2.5.5, pandas 3.1.2, Windows-11-10.0.26300-SP0
 
 
@@ -99,4 +99,4 @@ PT10007         400    72.47                    340                78.8         
 
 Saved tables and figures to reports\audit
 
-SUMMARY: 58 of 58 checks passed (4 s)
+SUMMARY: 58 of 58 checks passed (2 s)

@@ -1,7 +1,7 @@
 # script: 03_value_consistency_check.py
-# run at: 2026-12-28T16:09:34
+# run at: 2026-12-29T09:44:22
 # exit code: 0
-# git commit: 342b085 (DIRTY (uncommitted changes))
+# git commit: 3a1660d (clean)
 # python 3.13.2, numpy 2.5.5, pandas 3.1.2, Windows-11-10.0.26300-SP0
 
 
@@ -131,4 +131,4 @@ validation  240304                 35.0                  18.7                   
 
 Saved tables and figures to reports\audit
 
-SUMMARY: 80 of 80 checks passed (9 s)
+SUMMARY: 80 of 80 checks passed (4 s)

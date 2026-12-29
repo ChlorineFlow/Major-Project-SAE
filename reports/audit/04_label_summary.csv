@@ -1,0 +1,4 @@
+split,patients_generated,patients_with_rows,event_patients,event_rate,early_onset_le_6h,onset_le_12h,censored,events_beyond_visible_record,earliest_onset_min,median_onset_h,pct_events_after_36h
+train,5800,5769,2169,0.374,357,719,160,691,10,19.3,23.3
+validation,800,797,322,0.4025,46,114,19,103,15,18.1,23.6
+test,1000,996,383,0.383,65,133,24,119,5,19.8,23.5

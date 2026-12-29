@@ -1,0 +1,59 @@
+split,check,passed,detail
+train,"every target_sae_6h row equals 'onset falls in (t, t + 6 h]' from the audit key",True,"0 mismatches in 1,755,768 rows"
+train,"every target_sae_12h row equals 'onset falls in (t, t + 12 h]' from the audit key",True,"0 mismatches in 1,755,768 rows"
+train,"every target_sae_24h row equals 'onset falls in (t, t + 24 h]' from the audit key",True,"0 mismatches in 1,755,768 rows"
+train,no exported row is at or after the patient's onset,True,
+train,no target flips from 1 back to 0 inside a patient,True,0 flips
+train,every row has full 24 h follow-up or an event inside 24 h (no unknown outcome labelled 0),True,0 rows lack follow-up
+train,per-patient positive 6 h window counts equal the audit,True,"5,769 patients compared"
+train,per-patient positive 12 h window counts equal the audit,True,"5,769 patients compared"
+train,per-patient positive 24 h window counts equal the audit,True,"5,769 patients compared"
+train,patients missing from the CSV have zero rows and zero positive windows in the audit,True,31 patients without rows
+train,onset times are positive multiples of 5 minutes,True,"earliest onset 10 min, latest 3595 min"
+train,early_onset_before_first_window flag equals (event and onset <= 360 min),True,
+train,onset_within_12h flag equals (event and onset <= 720 min),True,
+train,event patients: exported record ends before the onset,True,
+train,censored patients have no event and follow-up shorter than 60 h,True,
+validation,"every target_sae_6h row equals 'onset falls in (t, t + 6 h]' from the audit key",True,"0 mismatches in 240,304 rows"
+validation,"every target_sae_12h row equals 'onset falls in (t, t + 12 h]' from the audit key",True,"0 mismatches in 240,304 rows"
+validation,"every target_sae_24h row equals 'onset falls in (t, t + 24 h]' from the audit key",True,"0 mismatches in 240,304 rows"
+validation,no exported row is at or after the patient's onset,True,
+validation,no target flips from 1 back to 0 inside a patient,True,0 flips
+validation,every row has full 24 h follow-up or an event inside 24 h (no unknown outcome labelled 0),True,0 rows lack follow-up
+validation,per-patient positive 6 h window counts equal the audit,True,797 patients compared
+validation,per-patient positive 12 h window counts equal the audit,True,797 patients compared
+validation,per-patient positive 24 h window counts equal the audit,True,797 patients compared
+validation,patients missing from the CSV have zero rows and zero positive windows in the audit,True,3 patients without rows
+validation,onset times are positive multiples of 5 minutes,True,"earliest onset 15 min, latest 3565 min"
+validation,early_onset_before_first_window flag equals (event and onset <= 360 min),True,
+validation,onset_within_12h flag equals (event and onset <= 720 min),True,
+validation,event patients: exported record ends before the onset,True,
+validation,censored patients have no event and follow-up shorter than 60 h,True,
+test,"every target_sae_6h row equals 'onset falls in (t, t + 6 h]' from the audit key",True,"0 mismatches in 304,349 rows"
+test,"every target_sae_12h row equals 'onset falls in (t, t + 12 h]' from the audit key",True,"0 mismatches in 304,349 rows"
+test,"every target_sae_24h row equals 'onset falls in (t, t + 24 h]' from the audit key",True,"0 mismatches in 304,349 rows"
+test,no exported row is at or after the patient's onset,True,
+test,no target flips from 1 back to 0 inside a patient,True,0 flips
+test,every row has full 24 h follow-up or an event inside 24 h (no unknown outcome labelled 0),True,0 rows lack follow-up
+test,per-patient positive 6 h window counts equal the audit,True,996 patients compared
+test,per-patient positive 12 h window counts equal the audit,True,996 patients compared
+test,per-patient positive 24 h window counts equal the audit,True,996 patients compared
+test,patients missing from the CSV have zero rows and zero positive windows in the audit,True,4 patients without rows
+test,onset times are positive multiples of 5 minutes,True,"earliest onset 5 min, latest 3580 min"
+test,early_onset_before_first_window flag equals (event and onset <= 360 min),True,
+test,onset_within_12h flag equals (event and onset <= 720 min),True,
+test,event patients: exported record ends before the onset,True,
+test,censored patients have no event and follow-up shorter than 60 h,True,
+all,every scenario has an event rate strictly between 0 and 1 (outcomes are probabilistic),True,0.120 to 0.608
+live,PT10007: answer key onset equals audit onset,True,
+live,"PT10007: MAP change map[-1]-map[-13] is undefined (NaN) for the first 12 rows, never zero-filled",True,12 NaN rows
+live,PT10008: answer key onset equals audit onset,True,
+live,"PT10008: MAP change map[-1]-map[-13] is undefined (NaN) for the first 12 rows, never zero-filled",True,12 NaN rows
+live,PT10009: answer key onset equals audit onset,True,
+live,"PT10009: MAP change map[-1]-map[-13] is undefined (NaN) for the first 12 rows, never zero-filled",True,12 NaN rows
+live,PT10010: answer key onset equals audit onset,True,
+live,"PT10010: MAP change map[-1]-map[-13] is undefined (NaN) for the first 12 rows, never zero-filled",True,12 NaN rows
+live,PT10011: answer key onset equals audit onset,True,
+live,"PT10011: MAP change map[-1]-map[-13] is undefined (NaN) for the first 12 rows, never zero-filled",True,12 NaN rows
+live,PT10012: answer key onset equals audit onset,True,
+live,"PT10012: MAP change map[-1]-map[-13] is undefined (NaN) for the first 12 rows, never zero-filled",True,12 NaN rows

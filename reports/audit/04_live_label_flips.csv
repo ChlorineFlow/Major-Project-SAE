@@ -1,0 +1,4 @@
+patient_id,scenario,onset_min,target_24h_turns_on_at_min,target_12h_turns_on_at_min,target_6h_turns_on_at_min,last_row_before_onset_min
+PT10007,gradual_neurological_deterioration,1165,5,445,805,1160
+PT10008,cardiovascular_instability_then_neurological_change,1585,145,865,1225,1580
+PT10009,respiratory_disturbance_then_delayed_neurological_change,1140,5,420,780,1135

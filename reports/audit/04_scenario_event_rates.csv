@@ -1,0 +1,9 @@
+simulation_scenario,patients,events,early_onset,event_rate
+mixed_multisystem,1281,779,168,0.608
+circulatory,1294,574,82,0.444
+neurological,660,282,35,0.427
+respiratory,1115,415,58,0.372
+metabolic,919,340,57,0.37
+autonomic,555,200,24,0.36
+recovering_responsive,1003,191,33,0.19
+stable,773,93,11,0.12

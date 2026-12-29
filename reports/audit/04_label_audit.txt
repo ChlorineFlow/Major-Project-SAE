@@ -1,0 +1,102 @@
+# script: 04_label_audit.py
+# run at: 2026-12-29T09:36:49
+# exit code: 0
+# git commit: 3521058 (DIRTY (uncommitted changes))
+# python 3.13.2, numpy 2.5.5, pandas 3.1.2, Windows-11-10.0.26300-SP0
+
+
+--- train ---
+[PASS] train: every target_sae_6h row equals 'onset falls in (t, t + 6 h]' from the audit key  (0 mismatches in 1,755,768 rows)
+[PASS] train: every target_sae_12h row equals 'onset falls in (t, t + 12 h]' from the audit key  (0 mismatches in 1,755,768 rows)
+[PASS] train: every target_sae_24h row equals 'onset falls in (t, t + 24 h]' from the audit key  (0 mismatches in 1,755,768 rows)
+[PASS] train: no exported row is at or after the patient's onset
+[PASS] train: no target flips from 1 back to 0 inside a patient  (0 flips)
+[PASS] train: every row has full 24 h follow-up or an event inside 24 h (no unknown outcome labelled 0)  (0 rows lack follow-up)
+[PASS] train: per-patient positive 6 h window counts equal the audit  (5,769 patients compared)
+[PASS] train: per-patient positive 12 h window counts equal the audit  (5,769 patients compared)
+[PASS] train: per-patient positive 24 h window counts equal the audit  (5,769 patients compared)
+[PASS] train: patients missing from the CSV have zero rows and zero positive windows in the audit  (31 patients without rows)
+[PASS] train: onset times are positive multiples of 5 minutes  (earliest onset 10 min, latest 3595 min)
+[PASS] train: early_onset_before_first_window flag equals (event and onset <= 360 min)
+[PASS] train: onset_within_12h flag equals (event and onset <= 720 min)
+[PASS] train: event patients: exported record ends before the onset
+[PASS] train: censored patients have no event and follow-up shorter than 60 h
+
+--- validation ---
+[PASS] validation: every target_sae_6h row equals 'onset falls in (t, t + 6 h]' from the audit key  (0 mismatches in 240,304 rows)
+[PASS] validation: every target_sae_12h row equals 'onset falls in (t, t + 12 h]' from the audit key  (0 mismatches in 240,304 rows)
+[PASS] validation: every target_sae_24h row equals 'onset falls in (t, t + 24 h]' from the audit key  (0 mismatches in 240,304 rows)
+[PASS] validation: no exported row is at or after the patient's onset
+[PASS] validation: no target flips from 1 back to 0 inside a patient  (0 flips)
+[PASS] validation: every row has full 24 h follow-up or an event inside 24 h (no unknown outcome labelled 0)  (0 rows lack follow-up)
+[PASS] validation: per-patient positive 6 h window counts equal the audit  (797 patients compared)
+[PASS] validation: per-patient positive 12 h window counts equal the audit  (797 patients compared)
+[PASS] validation: per-patient positive 24 h window counts equal the audit  (797 patients compared)
+[PASS] validation: patients missing from the CSV have zero rows and zero positive windows in the audit  (3 patients without rows)
+[PASS] validation: onset times are positive multiples of 5 minutes  (earliest onset 15 min, latest 3565 min)
+[PASS] validation: early_onset_before_first_window flag equals (event and onset <= 360 min)
+[PASS] validation: onset_within_12h flag equals (event and onset <= 720 min)
+[PASS] validation: event patients: exported record ends before the onset
+[PASS] validation: censored patients have no event and follow-up shorter than 60 h
+
+--- test ---
+[PASS] test: every target_sae_6h row equals 'onset falls in (t, t + 6 h]' from the audit key  (0 mismatches in 304,349 rows)
+[PASS] test: every target_sae_12h row equals 'onset falls in (t, t + 12 h]' from the audit key  (0 mismatches in 304,349 rows)
+[PASS] test: every target_sae_24h row equals 'onset falls in (t, t + 24 h]' from the audit key  (0 mismatches in 304,349 rows)
+[PASS] test: no exported row is at or after the patient's onset
+[PASS] test: no target flips from 1 back to 0 inside a patient  (0 flips)
+[PASS] test: every row has full 24 h follow-up or an event inside 24 h (no unknown outcome labelled 0)  (0 rows lack follow-up)
+[PASS] test: per-patient positive 6 h window counts equal the audit  (996 patients compared)
+[PASS] test: per-patient positive 12 h window counts equal the audit  (996 patients compared)
+[PASS] test: per-patient positive 24 h window counts equal the audit  (996 patients compared)
+[PASS] test: patients missing from the CSV have zero rows and zero positive windows in the audit  (4 patients without rows)
+[PASS] test: onset times are positive multiples of 5 minutes  (earliest onset 5 min, latest 3580 min)
+[PASS] test: early_onset_before_first_window flag equals (event and onset <= 360 min)
+[PASS] test: onset_within_12h flag equals (event and onset <= 720 min)
+[PASS] test: event patients: exported record ends before the onset
+[PASS] test: censored patients have no event and follow-up shorter than 60 h
+
+Label summary per split
+     split  patients_generated  patients_with_rows  event_patients  event_rate  early_onset_le_6h  onset_le_12h  censored  events_beyond_visible_record  earliest_onset_min  median_onset_h  pct_events_after_36h
+     train                5800                5769            2169      0.3740                357           719       160                           691                  10            19.3                  23.3
+validation                 800                 797             322      0.4025                 46           114        19                           103                  15            18.1                  23.6
+      test                1000                 996             383      0.3830                 65           133        24                           119                   5            19.8                  23.5
+
+Patient-level event rate by simulation scenario (audit only - the scenario is never a model input)
+                       patients  events  early_onset  event_rate
+simulation_scenario                                             
+mixed_multisystem          1281     779          168       0.608
+circulatory                1294     574           82       0.444
+neurological                660     282           35       0.427
+respiratory                1115     415           58       0.372
+metabolic                   919     340           57       0.370
+autonomic                   555     200           24       0.360
+recovering_responsive      1003     191           33       0.190
+stable                      773      93           11       0.120
+[PASS] all: every scenario has an event rate strictly between 0 and 1 (outcomes are probabilistic)  (0.120 to 0.608)
+
+--- replay patients (label flips from the answer key; the replay files carry no labels) ---
+[PASS] live: PT10007: answer key onset equals audit onset
+[PASS] live: PT10007: MAP change map[-1]-map[-13] is undefined (NaN) for the first 12 rows, never zero-filled  (12 NaN rows)
+[PASS] live: PT10008: answer key onset equals audit onset
+[PASS] live: PT10008: MAP change map[-1]-map[-13] is undefined (NaN) for the first 12 rows, never zero-filled  (12 NaN rows)
+[PASS] live: PT10009: answer key onset equals audit onset
+[PASS] live: PT10009: MAP change map[-1]-map[-13] is undefined (NaN) for the first 12 rows, never zero-filled  (12 NaN rows)
+[PASS] live: PT10010: answer key onset equals audit onset
+[PASS] live: PT10010: MAP change map[-1]-map[-13] is undefined (NaN) for the first 12 rows, never zero-filled  (12 NaN rows)
+[PASS] live: PT10011: answer key onset equals audit onset
+[PASS] live: PT10011: MAP change map[-1]-map[-13] is undefined (NaN) for the first 12 rows, never zero-filled  (12 NaN rows)
+[PASS] live: PT10012: answer key onset equals audit onset
+[PASS] live: PT10012: MAP change map[-1]-map[-13] is undefined (NaN) for the first 12 rows, never zero-filled  (12 NaN rows)
+patient_id                                                 scenario  onset_min  target_24h_turns_on_at_min  target_12h_turns_on_at_min  target_6h_turns_on_at_min  last_row_before_onset_min
+   PT10007                       gradual_neurological_deterioration       1165                           5                         445                        805                       1160
+   PT10008      cardiovascular_instability_then_neurological_change       1585                         145                         865                       1225                       1580
+   PT10009 respiratory_disturbance_then_delayed_neurological_change       1140                           5                         420                        780                       1135
+
+MAP-change worked example (endpoint at minute 400; 13th reading counted back from the endpoint is minute 340)
+patient  minute_now  map_now  minute_60_min_earlier  map_60_min_earlier  map_change_1h
+PT10007         400    72.47                    340                78.8          -6.33
+
+Saved tables and figures to reports\audit
+
+SUMMARY: 58 of 58 checks passed (4 s)

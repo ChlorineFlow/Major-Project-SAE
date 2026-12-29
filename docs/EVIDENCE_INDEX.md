@@ -5,3 +5,5 @@ Every table and figure in the paper comes from a script in scripts/, is saved un
 |---|---|---|---|
 | Load and schema audit | scripts/01_load_check.py | reports/audit/01_load_check.txt | files, 32 columns, dtypes, no missing values, counts equal documentation |
 | Spacing, windows, splits | scripts/02_spacing_windows_check.py | reports/audit/02_spacing_windows_check.txt | 5-minute grid, window and positive counts, no patient in two splits |
+| Value consistency and lab schedule | scripts/03_value_consistency_check.py | reports/audit/03_*.csv, 03_value_consistency_check.txt, figures/03_*.png | flags, ranges, exact derived formulas, last-result-carried-forward labs, patient-specific lab schedules, redundancy, treatment mix |
+| Label audit | scripts/04_label_audit.py | reports/audit/04_*.csv, 04_label_audit.txt, figures/04_*.png | every target recomputed from the audit key, onset distribution, prevalence over time, scenario event rates, replay label flips, MAP-change example |

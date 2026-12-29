@@ -1,0 +1,34 @@
+# script: 05_shortcut_audit.py
+# run at: 2026-12-29T09:47:32
+# exit code: 0
+# git commit: 29cc44f (clean)
+# python 3.13.2, numpy 2.5.5, pandas 3.1.2, Windows-11-10.0.26300-SP0
+
+This script reads train and validation only; the test split is not opened.
+
+[PASS] lab result counts from laboratory_metadata.csv are never below the value changes seen in the data  (82.7% of patient-labs have changes == results (repeats of the same value are invisible))
+
+Recorded duration (hours) by patient outcome, train
+                     count   mean     5%    50%    95%
+no SAE within 60 h  3600.0  29.47  24.25  29.83  35.33
+SAE within 60 h     2169.0  18.54   2.00  19.25  33.67
+patient-level AUROC of 'shorter record -> SAE': all patients 0.807; patients with an eligible window 0.776
+median recorded hours: SAE patients 19.2, non-SAE patients 29.8
+[PASS] patient id number carries no outcome information (patient-level AUROC within 0.47-0.53)  (AUROC 0.506)
+
+Eligible windows: train 1,358,826, validation 185,184. All numbers below are MEASUREMENTS, not pass/fail tests.
+lift = AP divided by the validation prevalence of that target (1.00 = no skill)
+
+elapsed time only (1-hour bins fitted on train)                  6h  AP 0.068 [0.058-0.078]  lift 1.19  AUROC 0.549  
+elapsed time only (1-hour bins fitted on train)                 12h  AP 0.117 [0.099-0.135]  lift 1.14  AUROC 0.543  
+elapsed time only (1-hour bins fitted on train)                 24h  AP 0.198 [0.178-0.225]  lift 1.10  AUROC 0.534  
+elapsed time only, windows from hour 12 onward (post-hoc sensitivity)  12h  AP 0.097 [0.080-0.116]  lift 1.04  AUROC 0.515  
+static fields only: age, sex, comorbidity count (logistic regression)  12h  AP 0.200 [0.162-0.240]  lift 1.96  AUROC 0.692  
+mean results per 6 h window: lactate 0.99, glucose 1.13, creatinine 0.25
+laboratory clock only: number of new results in the window (logistic regression, upper bound)  12h  AP 0.151 [0.119-0.186]  lift 1.48  AUROC 0.573  
+LEAK: final recorded minute of the patient (shorter record = riskier)  12h  AP 0.638 [0.584-0.704]  lift 6.25  AUROC 0.842  <-- NOT AVAILABLE PROSPECTIVELY
+LEAK: recorded time still to come, final minute - current minute  12h  AP 0.245 [0.218-0.272]  lift 2.40  AUROC 0.808  <-- NOT AVAILABLE PROSPECTIVELY
+
+Saved tables and figure to reports\audit
+
+SUMMARY: 2 of 2 structural checks passed; 8 baselines measured (31 s)

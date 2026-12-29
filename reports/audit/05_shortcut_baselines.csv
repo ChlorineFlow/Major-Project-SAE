@@ -1,0 +1,9 @@
+baseline,fit_on,evaluated_on,target,windows,prevalence,AP,AP_ci_low,AP_ci_high,AP_lift_over_prevalence,AUROC,AUROC_ci_low,AUROC_ci_high,available_prospectively
+elapsed time only (1-hour bins fitted on train),train,validation,6h,185184,0.057,0.0676,0.0575,0.0777,1.19,0.549,0.5094,0.5921,yes
+elapsed time only (1-hour bins fitted on train),train,validation,12h,185184,0.1021,0.1165,0.0991,0.1346,1.14,0.5429,0.5076,0.5851,yes
+elapsed time only (1-hour bins fitted on train),train,validation,24h,185184,0.1804,0.1983,0.1784,0.2248,1.1,0.5344,0.5148,0.5587,yes
+"elapsed time only, windows from hour 12 onward (post-hoc sensitivity)",train,validation,12h,134172,0.0935,0.0973,0.08,0.1162,1.04,0.5149,0.4831,0.5546,yes
+"static fields only: age, sex, comorbidity count (logistic regression)",train,validation,12h,185184,0.1021,0.2001,0.162,0.2404,1.96,0.6922,0.6522,0.7252,yes
+"laboratory clock only: number of new results in the window (logistic regression, upper bound)",train,validation,12h,185184,0.1021,0.1515,0.1189,0.1861,1.48,0.5731,0.537,0.6158,yes
+LEAK: final recorded minute of the patient (shorter record = riskier),train,validation,12h,185184,0.1021,0.6383,0.584,0.7045,6.25,0.8421,0.8055,0.8794,NO (retrospective leak)
+"LEAK: recorded time still to come, final minute - current minute",train,validation,12h,185184,0.1021,0.2454,0.2179,0.2722,2.4,0.8085,0.8013,0.8148,NO (retrospective leak)

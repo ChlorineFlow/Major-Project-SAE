@@ -1,0 +1,3 @@
+check,passed,detail
+lab result counts from laboratory_metadata.csv are never below the value changes seen in the data,True,82.7% of patient-labs have changes == results (repeats of the same value are invisible)
+patient id number carries no outcome information (patient-level AUROC within 0.47-0.53),True,AUROC 0.506

@@ -1,0 +1,9 @@
+event,feature,n_transitions,mean_change,se
+vasopressor start,map_mmhg,3795,8.6374,0.117
+vasopressor start,heart_rate_bpm,3795,1.2077,0.0873
+vasopressor start,lactate_mmol_l,3795,0.0323,0.0039
+sedation level increase,eeg_delta_rel_power,13090,0.0366,0.0005
+sedation level increase,eeg_spectral_entropy,13090,-0.041,0.0005
+sedation level increase,heart_rate_bpm,13090,-0.9422,0.0419
+ventilation start,spo2_pct,826,2.9596,0.0409
+ventilation start,respiratory_rate_bpm,826,-5.3614,0.0871

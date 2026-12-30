@@ -1,0 +1,5 @@
+check,passed,detail
+train patients with rows equal counts_v3.csv,True,"5,769"
+eligible windows equal counts_v3.csv,True,"1,358,826"
+positive 12 h windows equal counts_v3.csv,True,"137,284"
+separation computed for all 27 features,True,

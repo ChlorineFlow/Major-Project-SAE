@@ -1,0 +1,6 @@
+group,features,mean_abs_smd,best_abs_auroc_dev,mean_overlap
+ECG,3,0.57,0.227,0.736
+EEG,8,0.628,0.256,0.714
+context,6,0.389,0.2,0.836
+labs,3,0.431,0.174,0.802
+vitals,7,0.438,0.146,0.819

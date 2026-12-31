@@ -18,3 +18,6 @@
 - 05_shortcut_audit: record length leak measured (AUROC 0.842, excluded from inputs); elapsed time AUROC 0.543; static fields lift 1.96; laboratory clock lift 1.48. 06_audit_summary: AUDIT STATUS COMPLETE, 231 checks pass.
 - Findings F-015 to F-019; F-004 and F-009 resolved. Assessment of V3 against the selection criteria: docs/DATASET_SELECTION_ASSESSMENT.md.
 - Decision: four reference rows in every results table (constant, elapsed-time-only, static-only, laboratory-clock-only).
+
+## 2026-12-29 - Phase V3-3 (EDA), script 07
+- 07_eda_train (train only): 4/4 consistency checks. Findings F-020 to F-025 (EEG separates best but overlaps heavily; sedation confounds EEG; treatment mechanisms visible; event patients deviate before onset but this is not yet evidence that history helps).

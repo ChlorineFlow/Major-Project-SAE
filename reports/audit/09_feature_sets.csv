@@ -1,0 +1,4 @@
+feature_set,columns,first,last,windows_train
+baseline28,28,eeg_delta_rel_power,map_change_1h,1358826
+extended40,40,eeg_delta_rel_power,pulse_pressure,1358826
+mean72_55,55,eeg_delta_rel_power,creatinine_mg_dl__mean72,1358826

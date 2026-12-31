@@ -1,0 +1,33 @@
+# script: 09_features_preprocess.py
+# run at: 2026-12-31T23:18:31
+# exit code: 0
+# git commit: f5a8f7f (clean)
+# python 3.13.2, numpy 2.5.5, pandas 3.1.2, Windows-11-10.0.26300-SP0
+
+Reads train (fit and checks) and validation (shape and equality checks only). The test split is not opened.
+
+--- train ---
+[PASS] batch engineered features equal the live (single-window) code on 2,000 random train windows  (max relative difference 0.0e+00)
+[PASS] batch 6-hour means equal the live code on the same windows  (max relative difference 0.0e+00)
+[PASS] endpoint MAP change equals the live code (map[-1] - map[-13])  (max difference 6.7e-06)
+[PASS] train baseline28: 1,358,826 windows x 28 columns, all finite, float32  ((1358826, 28))
+[PASS] train extended40: 1,358,826 windows x 40 columns, all finite, float32  ((1358826, 40))
+[PASS] train mean72_55: 1,358,826 windows x 55 columns, all finite, float32  ((1358826, 55))
+[PASS] preprocessor was fitted on exactly the training rows and windows  (1,755,768 rows, 1,358,826 windows)
+[PASS] saved JSON reloads and gives identical transforms
+[PASS] train standardisation: non-binary latest-value columns have mean 0 and SD 1 over windows' rows basis (within 0.15, windows vs rows)  (max |mean| 0.096, SD range 0.97-1.06)
+
+--- validation (shape and equality checks only) ---
+[PASS] validation: batch features equal the live code on 2,000 random windows  (max relative difference 0.0e+00)
+[PASS] validation: all three sets finite and correctly shaped  (185,184 windows)
+validation rows standardised with TRAIN statistics: largest |mean| 0.043, SD range 0.94-1.05 (small values = no distribution shift)
+
+Feature sets defined (columns per set):
+feature_set  columns               first                     last  windows_train
+ baseline28       28 eeg_delta_rel_power            map_change_1h        1358826
+ extended40       40 eeg_delta_rel_power           pulse_pressure        1358826
+  mean72_55       55 eeg_delta_rel_power creatinine_mg_dl__mean72        1358826
+
+Saved artifacts/preprocessor_v3.json and tables in reports/audit
+
+SUMMARY: 11 of 11 checks passed (14 s)

@@ -1,0 +1,12 @@
+check,passed,detail
+"batch engineered features equal the live (single-window) code on 2,000 random train windows",True,max relative difference 0.0e+00
+batch 6-hour means equal the live code on the same windows,True,max relative difference 0.0e+00
+endpoint MAP change equals the live code (map[-1] - map[-13]),True,max difference 6.7e-06
+"train baseline28: 1,358,826 windows x 28 columns, all finite, float32",True,"(1358826, 28)"
+"train extended40: 1,358,826 windows x 40 columns, all finite, float32",True,"(1358826, 40)"
+"train mean72_55: 1,358,826 windows x 55 columns, all finite, float32",True,"(1358826, 55)"
+preprocessor was fitted on exactly the training rows and windows,True,"1,755,768 rows, 1,358,826 windows"
+saved JSON reloads and gives identical transforms,True,
+"train standardisation: non-binary latest-value columns have mean 0 and SD 1 over windows' rows basis (within 0.15, windows vs rows)",True,"max |mean| 0.096, SD range 0.97-1.06"
+"validation: batch features equal the live code on 2,000 random windows",True,max relative difference 0.0e+00
+validation: all three sets finite and correctly shaped,True,"185,184 windows"

@@ -1,0 +1,52 @@
+# script: 08_data_module_check.py
+# run at: 2026-12-31T10:41:18
+# exit code: 0
+# git commit: 8960eac (clean)
+# python 3.13.2, numpy 2.5.5, pandas 3.1.2, Windows-11-10.0.26300-SP0
+
+
+--- train ---
+[PASS] train: windows from ml.data equal counts_v3.csv  (1,358,826)
+[PASS] train: positive 6 h windows equal counts_v3.csv  (74,318)
+[PASS] train: positive 12 h windows equal counts_v3.csv  (137,284)
+[PASS] train: positive 24 h windows equal counts_v3.csv  (235,953)
+[PASS] train: patients with at least one window equal counts_v3.csv  (5,384)
+[PASS] train: earliest endpoint is minute 360 and MAP change is finite at every endpoint  (min minute 360)
+[PASS] train: 20,000 random windows hold 72 readings of one patient with exactly 5-minute steps
+[PASS] train: MAP change equals the independent pandas shift(12) computation  (max difference 3.7e-06)
+
+--- validation ---
+[PASS] validation: windows from ml.data equal counts_v3.csv  (185,184)
+[PASS] validation: positive 6 h windows equal counts_v3.csv  (10,550)
+[PASS] validation: positive 12 h windows equal counts_v3.csv  (18,902)
+[PASS] validation: positive 24 h windows equal counts_v3.csv  (33,413)
+[PASS] validation: patients with at least one window equal counts_v3.csv  (750)
+[PASS] validation: earliest endpoint is minute 360 and MAP change is finite at every endpoint  (min minute 360)
+[PASS] validation: 20,000 random windows hold 72 readings of one patient with exactly 5-minute steps
+[PASS] validation: MAP change equals the independent pandas shift(12) computation  (max difference 2.7e-06)
+
+--- test ---
+[PASS] test: windows from ml.data equal counts_v3.csv  (235,889)
+[PASS] test: positive 6 h windows equal counts_v3.csv  (13,075)
+[PASS] test: positive 12 h windows equal counts_v3.csv  (23,710)
+[PASS] test: positive 24 h windows equal counts_v3.csv  (40,871)
+[PASS] test: patients with at least one window equal counts_v3.csv  (932)
+[PASS] test: earliest endpoint is minute 360 and MAP change is finite at every endpoint  (min minute 360)
+[PASS] test: 20,000 random windows hold 72 readings of one patient with exactly 5-minute steps
+[PASS] test: MAP change equals the independent pandas shift(12) computation  (max difference 1.8e-06)
+
+--- replay files ---
+[PASS] live PT10007: 361 windows from minute 360 to 2160, no targets, MAP change equals pandas shift(12)
+[PASS] live PT10008: 361 windows from minute 360 to 2160, no targets, MAP change equals pandas shift(12)
+[PASS] live PT10009: 361 windows from minute 360 to 2160, no targets, MAP change equals pandas shift(12)
+[PASS] live PT10010: 361 windows from minute 360 to 2160, no targets, MAP change equals pandas shift(12)
+[PASS] live PT10011: 361 windows from minute 360 to 2160, no targets, MAP change equals pandas shift(12)
+[PASS] live PT10012: 361 windows from minute 360 to 2160, no targets, MAP change equals pandas shift(12)
+
+Endpoint arrays produced by ml/data.py
+     split    rows  windows  pos_6h  pos_12h  pos_24h  map_change_mean  map_change_sd  map_change_p1  map_change_p99  X_mb
+     train 1755768  1358826   74318   137284   235953            0.053          7.332         -19.13           19.43 189.6
+validation  240304   185184   10550    18902    33413            0.061          7.461         -19.51           19.96  26.0
+      test  304349   235889   13075    23710    40871            0.057          7.206         -19.06           19.27  32.9
+
+SUMMARY: 30 of 30 checks passed (3 s)

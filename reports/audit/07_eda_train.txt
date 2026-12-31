@@ -1,0 +1,118 @@
+# script: 07_eda_train.py
+# run at: 2026-12-30T09:18:02
+# exit code: 0
+# git commit: e5141f7 (clean)
+# python 3.13.2, numpy 2.5.5, pandas 3.1.2, Windows-11-10.0.26300-SP0
+
+This script reads the TRAIN split only (validation and test are not opened).
+
+[PASS] train patients with rows equal counts_v3.csv  (5,769)
+[PASS] eligible windows equal counts_v3.csv  (1,358,826)
+[PASS] positive 12 h windows equal counts_v3.csv  (137,284)
+
+Table 1: training patients (continuous: median (IQR); SMD = standardised mean difference SAE minus no SAE)
+                                variable                 all                 SAE              no_SAE   SMD
+                                Patients               5,769               2,169               3,600      
+                              Age, years    65.0 (53.0-75.0)    73.0 (63.0-81.0)    60.0 (49.0-70.0) +0.88
+                       Comorbidity count       2.0 (1.0-3.0)       2.0 (1.0-4.0)       1.0 (1.0-2.0) +0.55
+Recorded duration, h (leaks the outcome)    27.8 (24.2-31.8)     19.2 (9.1-27.7)    29.8 (26.7-32.9) -1.34
+          First reading: heart rate, bpm   93.8 (84.8-104.2)   98.1 (88.4-109.9)   91.5 (83.2-100.6) +0.48
+                First reading: MAP, mmHg    77.3 (71.2-83.6)    74.8 (69.0-80.9)    78.9 (72.7-85.2) -0.48
+                  First reading: SpO2, %    95.3 (93.2-96.8)    94.3 (92.1-96.0)    95.8 (94.0-97.2) -0.55
+         First reading: respiratory rate    16.9 (15.1-19.1)    17.9 (15.8-20.3)    16.5 (14.8-18.4) +0.47
+           First reading: temperature, C    37.0 (36.7-37.3)    37.1 (36.8-37.4)    36.9 (36.7-37.2) +0.39
+          First reading: lactate, mmol/L       1.6 (1.3-2.2)       2.0 (1.5-2.9)       1.5 (1.2-1.9) +0.62
+           First reading: glucose, mg/dL 134.0 (114.0-159.0) 147.0 (125.0-174.0) 127.0 (110.0-149.0) +0.59
+        First reading: creatinine, mg/dL       1.1 (0.8-1.4)       1.2 (0.9-1.7)       1.0 (0.8-1.3) +0.45
+       First reading: EEG delta fraction    0.28 (0.20-0.38)    0.33 (0.24-0.43)    0.25 (0.18-0.34) +0.53
+     First reading: EEG spectral entropy    0.91 (0.86-0.93)    0.89 (0.83-0.92)    0.91 (0.88-0.93) -0.46
+                First reading: RMSSD, ms     15.4 (8.7-26.8)     10.0 (5.9-17.3)    19.4 (11.8-32.4) -0.69
+                                Male sex       3,338 (57.9%)       1,255 (57.9%)       2,083 (57.9%) -0.00
+             Ever ventilated (in record)       2,692 (46.7%)       1,269 (58.5%)       1,423 (39.5%) +0.39
+         Ever on vasopressor (in record)       2,278 (39.5%)       1,177 (54.3%)       1,101 (30.6%) +0.49
+        Sedation level >= 2 at some time       2,565 (44.5%)       1,178 (54.3%)       1,387 (38.5%) +0.32
+
+Latest value at the window end: positive vs negative 12 h windows (train, in-sample, descriptive; AUROC below 0.5 = lower value is riskier)
+              feature   group  mean_positive  mean_negative    smd  auroc  overlap  abs_auroc_dev
+eeg_alpha_delta_ratio     EEG          0.355          1.030 -0.687  0.244    0.610          0.256
+ eeg_spectral_entropy     EEG          0.595          0.788 -0.920  0.248    0.606          0.252
+  eeg_alpha_rel_power     EEG          0.117          0.238 -0.915  0.249    0.614          0.251
+  eeg_delta_rel_power     EEG          0.558          0.388  0.920  0.743    0.628          0.243
+   eeg_beta_rel_power     EEG          0.070          0.127 -0.771  0.271    0.640          0.229
+         ecg_rmssd_ms     ECG          9.923         19.737 -0.692  0.273    0.659          0.227
+            age_years context         71.212         61.107  0.741  0.700    0.711          0.200
+          ecg_sdnn_ms     ECG         15.840         25.670 -0.632  0.304    0.714          0.196
+       lactate_mmol_l    labs          2.930          2.077  0.496  0.674    0.738          0.174
+   eeg_mean_coherence     EEG          0.456          0.500 -0.587  0.336    0.761          0.164
+             spo2_pct  vitals         93.206         94.656 -0.505  0.354    0.786          0.146
+             map_mmhg  vitals         70.513         75.979 -0.526  0.354    0.796          0.146
+
+By modality group
+         features  mean_abs_smd  best_abs_auroc_dev  mean_overlap
+group                                                            
+ECG             3         0.570               0.227         0.736
+EEG             8         0.628               0.256         0.714
+context         6         0.389               0.200         0.836
+labs            3         0.431               0.174         0.802
+vitals          7         0.438               0.146         0.819
+[PASS] separation computed for all 27 features
+
+Strongest correlations between features (eligible windows, last row)
+                     a                      b      r
+        ecg_mean_rr_ms         heart_rate_bpm -0.966
+              dbp_mmhg               map_mmhg  0.956
+              sbp_mmhg               map_mmhg  0.922
+   eeg_delta_rel_power    eeg_alpha_rel_power -0.826
+   eeg_alpha_rel_power  eeg_alpha_delta_ratio  0.825
+   eeg_delta_rel_power   eeg_spectral_entropy -0.821
+mechanical_ventilation sedation_level_sim_0_3  0.790
+          ecg_rmssd_ms            ecg_sdnn_ms  0.771
+              sbp_mmhg               dbp_mmhg  0.769
+   eeg_alpha_rel_power   eeg_spectral_entropy  0.721
+
+Strongest correlations ACROSS modality groups
+                     a                    b      r
+        ecg_mean_rr_ms       heart_rate_bpm -0.966
+sedation_level_sim_0_3 eeg_spectral_entropy -0.573
+        ecg_mean_rr_ms             sbp_mmhg  0.565
+  eeg_spectral_entropy       lactate_mmol_l -0.550
+             age_years  eeg_alpha_rel_power -0.530
+mechanical_ventilation eeg_spectral_entropy -0.529
+   eeg_alpha_rel_power         ecg_rmssd_ms  0.528
+   eeg_alpha_rel_power          ecg_sdnn_ms  0.511
+
+EEG by sedation level and 12 h outcome (windows): sedation moves the EEG whether or not SAE follows
+ sedation_level_sim_0_3  y  windows  mean_delta  mean_entropy  positive_share
+                      0  0   547142      0.3074        0.8768          0.0724
+                      0  1    42735      0.4717        0.7477          0.0724
+                      1  0   382281      0.3957        0.7961          0.0993
+                      1  1    42133      0.5448        0.6239          0.0993
+                      2  0   238917      0.5145        0.6364          0.1465
+                      2  1    41017      0.6273        0.4720          0.1465
+                      3  0    53202      0.5882        0.5044          0.1765
+                      3  1    11399      0.6784        0.3541          0.1765
+
+Change in the mean of the next 12 readings versus the previous 12 around a treatment change (descriptive, not causal)
+                  event              feature  n_transitions  mean_change    se
+      vasopressor start             map_mmhg           3795        8.637 0.117
+      vasopressor start       heart_rate_bpm           3795        1.208 0.087
+      vasopressor start       lactate_mmol_l           3795        0.032 0.004
+sedation level increase  eeg_delta_rel_power          13090        0.037 0.001
+sedation level increase eeg_spectral_entropy          13090       -0.041 0.000
+sedation level increase       heart_rate_bpm          13090       -0.942 0.042
+      ventilation start             spo2_pct            826        2.960 0.041
+      ventilation start respiratory_rate_bpm            826       -5.361 0.087
+
+Peri-onset profile (z-score vs non-event rows, event patients, hours before onset)
+ hours_before_onset  eeg_delta_rel_power  eeg_spectral_entropy  eeg_mean_coherence  map_mmhg  spo2_pct  ecg_rmssd_ms  lactate_mmol_l  heart_rate_bpm  patients
+                  1                 1.23                 -1.56               -0.72     -0.74     -0.73         -0.69            1.03            0.59      1510
+                  4                 1.09                 -1.34               -0.60     -0.68     -0.66         -0.66            0.88            0.54      1439
+                  8                 0.98                 -1.19               -0.55     -0.65     -0.62         -0.62            0.77            0.50      1294
+                 12                 0.96                 -1.14               -0.54     -0.56     -0.59         -0.60            0.70            0.43      1168
+                 16                 0.92                 -1.10               -0.49     -0.52     -0.60         -0.59            0.68            0.45      1030
+                 20                 0.89                 -1.06               -0.48     -0.58     -0.62         -0.60            0.68            0.47       908
+                 24                 0.81                 -0.99               -0.43     -0.53     -0.60         -0.56            0.64            0.47       829
+
+Saved tables and figures to reports\eda
+
+SUMMARY: 4 of 4 consistency checks passed (19 s)

@@ -1,0 +1,4 @@
+check,passed,detail
+preprocessor statistics come from exactly the training rows,True,"1,755,768 rows"
+fast tie-aware bootstrap AP equals scikit-learn AP on the full validation set (all 11 models),True,max gap 2.1e-10
+all logistic regressions converged within 500 iterations,True,

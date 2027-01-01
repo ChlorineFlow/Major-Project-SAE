@@ -1,0 +1,51 @@
+# script: 10_temporal_signal.py
+# run at: 2027-01-01T20:07:21
+# exit code: 0
+# git commit: a1bed51 (clean)
+# python 3.13.2, numpy 2.5.5, pandas 3.1.2, Windows-11-10.0.26300-SP0
+
+Fit on train (every 3-th window), evaluate on validation. The test split is not opened.
+
+[PASS] preprocessor statistics come from exactly the training rows  (1,755,768 rows)
+train windows used 452,942 of 1,358,826; validation windows 185,184; validation prevalence 0.1021; validation patients 750
+
+latest           features 28  AP 0.2666  AUROC 0.7664  Brier 0.0834  (9 s)
+mean6_only       features 28  AP 0.2663  AUROC 0.7667  Brier 0.0834  (16 s)
+mean12_only      features 28  AP 0.2664  AUROC 0.7665  Brier 0.0834  (23 s)
+mean24_only      features 28  AP 0.2658  AUROC 0.7650  Brier 0.0836  (32 s)
+mean48_only      features 28  AP 0.2620  AUROC 0.7621  Brier 0.0840  (39 s)
+mean72_only      features 28  AP 0.2575  AUROC 0.7581  Brier 0.0844  (47 s)
+latest+mean6     features 55  AP 0.2671  AUROC 0.7671  Brier 0.0834  (57 s)
+latest+mean12    features 55  AP 0.2681  AUROC 0.7673  Brier 0.0833  (66 s)
+latest+mean24    features 55  AP 0.2686  AUROC 0.7675  Brier 0.0833  (74 s)
+latest+mean48    features 55  AP 0.2680  AUROC 0.7678  Brier 0.0833  (83 s)
+latest+mean72    features 55  AP 0.2685  AUROC 0.7677  Brier 0.0832  (95 s)
+[PASS] fast tie-aware bootstrap AP equals scikit-learn AP on the full validation set (all 11 models)  (max gap 2.1e-10)
+[PASS] all logistic regressions converged within 500 iterations
+
+Validation results, 12 h target (AP with patient-level 95% bootstrap interval; difference = paired vs latest)
+          set  n_features     AP  AP_lo  AP_hi  AP_lift  AUROC  Brier  AP_diff_vs_latest  diff_lo  diff_hi
+       latest          28 0.2666 0.2166 0.3279   2.6115 0.7664 0.0834             0.0000   0.0000   0.0000
+   mean6_only          28 0.2663 0.2161 0.3269   2.6085 0.7667 0.0834            -0.0003  -0.0021   0.0012
+  mean12_only          28 0.2664 0.2160 0.3270   2.6101 0.7665 0.0834            -0.0001  -0.0023   0.0023
+  mean24_only          28 0.2658 0.2157 0.3279   2.6037 0.7650 0.0836            -0.0008  -0.0044   0.0039
+  mean48_only          28 0.2620 0.2122 0.3204   2.5668 0.7621 0.0840            -0.0046  -0.0108   0.0030
+  mean72_only          28 0.2575 0.2076 0.3148   2.5230 0.7581 0.0844            -0.0090  -0.0180   0.0018
+ latest+mean6          55 0.2671 0.2173 0.3287   2.6173 0.7671 0.0834             0.0006  -0.0007   0.0023
+latest+mean12          55 0.2681 0.2185 0.3303   2.6266 0.7673 0.0833             0.0015  -0.0004   0.0044
+latest+mean24          55 0.2686 0.2191 0.3313   2.6315 0.7675 0.0833             0.0020  -0.0019   0.0073
+latest+mean48          55 0.2680 0.2183 0.3289   2.6255 0.7678 0.0833             0.0014  -0.0041   0.0092
+latest+mean72          55 0.2685 0.2186 0.3317   2.6301 0.7677 0.0832             0.0019  -0.0035   0.0095
+
+Pre-registered decision rule for each k (history helps only if the paired interval excludes 0 AND the gain is at least 0.01)
+  k =  6 readings ( 30 min): AP gain +0.0006 [-0.0007, +0.0023] -> NO DEMONSTRATED BENEFIT
+  k = 12 readings ( 60 min): AP gain +0.0015 [-0.0004, +0.0044] -> NO DEMONSTRATED BENEFIT
+  k = 24 readings (120 min): AP gain +0.0020 [-0.0019, +0.0073] -> NO DEMONSTRATED BENEFIT
+  k = 48 readings (240 min): AP gain +0.0014 [-0.0041, +0.0092] -> NO DEMONSTRATED BENEFIT
+  k = 72 readings (360 min): AP gain +0.0019 [-0.0035, +0.0095] -> NO DEMONSTRATED BENEFIT
+
+Reference rows (validation, from script 05): constant prevalence 0.102; elapsed time only (1-hour bi... AP 0.117; elapsed time only, windows f... AP 0.097; static fields only: age, sex... AP 0.200; laboratory clock only: numbe... AP 0.151
+
+Saved tables and figure to reports\diagnostics
+
+SUMMARY: 3 of 3 checks passed; 11 models fitted (95 s)

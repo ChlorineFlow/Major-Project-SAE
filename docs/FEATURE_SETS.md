@@ -18,3 +18,6 @@ Decision rule, fixed now: history "helps" only if AP(latest+mean_k) minus AP(lat
 
 ## Other fixed choices
 Sequence input 72 x 27 in modality order (EEG 8, ECG+vitals 10, context 9); branches for the Transformer: EEG (72, 8), ECG+vitals (72, 10), context latest values (9), endpoint MAP change (1). Windows: ml/data.py. No feature uses patient id, elapsed time, record length, the audit key or the scenario.
+
+## Implementation choice recorded before the diagnostic was run (2026-12-29)
+Script 10 fits each logistic regression on every third training window (15 minutes apart; neighbouring windows share 71 of 72 readings) to keep the run short; validation uses all windows. C = 1.0, max_iter = 500, no tuning.

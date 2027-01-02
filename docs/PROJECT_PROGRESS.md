@@ -21,3 +21,8 @@
 
 ## 2026-12-29 - Phase V3-3 (EDA), script 07
 - 07_eda_train (train only): 4/4 consistency checks. Findings F-020 to F-025 (EEG separates best but overlaps heavily; sedation confounds EEG; treatment mechanisms visible; event patients deviate before onset but this is not yet evidence that history helps).
+
+## 2026-12-29 - Phase V3-4 and V3-3 diagnostic
+- ml/data.py, ml/features.py, ml/preprocess.py with 15 tests; scripts 08 (30/30) and 09 (11/11) pass; preprocessor_v3.json fitted on training data only.
+- 10_temporal_signal: history gives no demonstrated benefit to logistic regression at any k (gains +0.0006 to +0.0020 AP, all intervals include 0, all below 0.01). Findings F-027 to F-029.
+- Nonlinear trajectory diagnostic pre-registered in docs/FEATURE_SETS.md.

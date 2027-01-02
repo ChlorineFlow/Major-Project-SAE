@@ -21,3 +21,9 @@ Sequence input 72 x 27 in modality order (EEG 8, ECG+vitals 10, context 9); bran
 
 ## Implementation choice recorded before the diagnostic was run (2026-12-29)
 Script 10 fits each logistic regression on every third training window (15 minutes apart; neighbouring windows share 71 of 72 readings) to keep the run short; validation uses all windows. C = 1.0, max_iter = 500, no tuning.
+
+## Nonlinear trajectory diagnostic (script 12; pre-registered 2026-12-29 before it is run)
+Purpose: test whether PATTERN information in the history (not just its level) helps a nonlinear model, using XGBoost with fixed settings (no validation-based selection): depth 4, learning rate 0.05, 300 trees, subsample 0.8, colsample 0.8, min child weight 20, seed 2026, every third training window.
+Sets: latest28 (control, = baseline28); mean72_55; trajectory190 = latest28 + six ordered hourly means of each of the 27 columns (hour 1 = oldest, hour 6 = newest; 162 columns); trajectory190_shuffled = the same columns with the six hourly blocks permuted at random inside each window (destroys order, keeps levels).
+Rules fixed now: nonlinear history "helps" only if AP(trajectory190) - AP(latest28) has a paired patient-level 95% interval excluding 0 AND is at least 0.01. Temporal ORDER "matters" only if AP(trajectory190) - AP(trajectory190_shuffled) meets the same condition. Validation only; reported in either direction.
+Disclosure: this pre-registration is not blind. Before this repository existed the dataset author ran a similar XGBoost comparison on V3 train and validation (docs/dataset_v3/diagnostics_report.txt, section B). The rule above is nevertheless fixed and will be applied exactly as written.

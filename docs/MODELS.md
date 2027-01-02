@@ -1,0 +1,10 @@
+# Reference models and evaluation rules (pre-registered 2026-12-29, before any model run in this repository)
+
+Training data: train split, every third window (15 minutes apart). Selection and early stopping use the validation split only. The test split is touched once, after docs/FREEZE.md.
+Inputs: the three feature sets in docs/FEATURE_SETS.md, scaled with artifacts/preprocessor_v3.json for linear models (tree models get the same scaled inputs so the pipeline is shared).
+Runs (22): M0 1; M1 logistic regression 3 sets x C in {0.1, 1, 10} = 9; M2 random forest 3 sets = 3 (200 trees, max depth 12, min leaf 20, max_features sqrt, seed 2026); M3 XGBoost 3 sets x depth {3, 4, 5} = 9 (learning rate 0.05, up to 500 trees, early stopping 30 rounds on validation aucpr, subsample 0.8, colsample 0.8, hist, seed 2026). Validation numbers for M3 are optimistic because early stopping uses validation.
+Reporting: every run appears in reports/experiment_results.csv; AP with a 1,000-draw patient-level bootstrap interval; always beside the split prevalence and the four reference rows (constant, elapsed-time-only, static-only, laboratory-clock-only).
+Within a model family the configuration with the highest validation AP represents it; if two are within 0.005 AP, the simpler wins (smaller depth, smaller C-search, smaller feature set).
+Overall primary model: highest validation AP among all runs; if within 0.01 AP prefer the simpler (order: logistic regression, random forest, XGBoost, LSTM, Transformer without cross-attention, Transformer with cross-attention).
+Planned paired comparisons (patient-level bootstrap, same draws): LR extended40 vs LR baseline28; LR mean72_55 vs LR baseline28; best XGBoost vs best LR; best random forest vs best LR; best XGBoost vs best random forest. A difference counts only if the paired 95% interval excludes 0 AND |difference| is at least 0.01. Otherwise the models are reported as tied.
+Anything chosen after seeing validation results is labelled POST HOC. Negative and tied results are reported.
